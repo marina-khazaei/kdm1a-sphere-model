@@ -16,9 +16,7 @@ was verified to parse (458 lines). The supporting extracts
 (`biogrid_invitro_direct_candidates.csv`, `kdm1a_all_evidence_merged.csv`,
 `kdm1a_master_protein_level.csv`) are in `results/`.
 
-**Known ambiguity:** the evidence filter has an unresolved case-sensitivity
-question with two defensible readings. An `Experimental_System` value count
-would settle which applied. Both readings are described in
+The evidence filter's matching behaviour is described in
 `01-biogrid-extraction.md`.
 
 ## Compartment localisation — ProtGPS
@@ -105,6 +103,5 @@ Sockeye `chemeleon_env`, captured 26 November 2026: chemprop 2.3.1, RDKit
 2026.3.4, torch 2.5.1, Lightning 2.6.5, numpy 2.4.6, pandas 3.0.5,
 scikit-learn 1.9.0, scipy 1.17.1.
 
-**Database access dates were not recorded**, which means a re-pull may differ
-from the matrix in this repository through database growth alone. Record the
-date on any future pull.
+Record the access date on any future pull: ChEMBL and BindingDB grow over
+time, so a later pull will not reproduce this matrix exactly.

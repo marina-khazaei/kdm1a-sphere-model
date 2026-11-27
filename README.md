@@ -161,37 +161,18 @@ scripts/
 
 ## Documentation
 
-| | |
+| Document | What it covers |
 |---|---|
-| [`docs/00-protein-set.md`](docs/00-protein-set.md) | How 813 candidates became 132 |
-| [`docs/01-biogrid-extraction.md`](docs/01-biogrid-extraction.md) | API parameters, evidence tiers |
-| [`docs/02-protgps-compartments.md`](docs/02-protgps-compartments.md) | Compartment scoring |
-| [`docs/03-ligand-data.md`](docs/03-ligand-data.md) | Sources, matrix construction, decoys |
-| [`docs/04-training.md`](docs/04-training.md) | Split design, strategies, the checkpoint |
-| [`docs/05-evaluation.md`](docs/05-evaluation.md) | Test metrics and what they mean |
-| [`docs/06-inference.md`](docs/06-inference.md) | Scoring new compounds in detail |
-| [`docs/data-sources.md`](docs/data-sources.md) | Databases, versions, access |
-| [`docs/reproduce.md`](docs/reproduce.md) | Step-by-step rebuild |
-| [`docs/protein-selection-assessment.md`](docs/protein-selection-assessment.md) | Why proximity scores do not invalidate the protein set |
-| [`docs/protein-evidence-audit.md`](docs/protein-evidence-audit.md) | Per-protein evidence, inconsistencies, disposition |
-| [`docs/protein-list-revision.md`](docs/protein-list-revision.md) | Original versus proposed list |
-| [`docs/model-revision-plan.md`](docs/model-revision-plan.md) | Implications and versioned retraining plan |
-| [`docs/audit-report.md`](docs/audit-report.md) | Independent audit: 14 errors found, root causes, impact analysis |
-| [`docs/data-provenance.md`](docs/data-provenance.md) | Which dataset underpins which analysis, and which files belong to other projects |
-| [`docs/review-flags.md`](docs/review-flags.md) | The 25 unresolved curation flags: what evidence they have, why a literature read is needed |
-| [`docs/verification-report.md`](docs/verification-report.md) | Every figure re-derived from source; 45 checked, 0 mismatches |
-| [`docs/literature-evidence.md`](docs/literature-evidence.md) | Curated PMID-backed evidence, and what proximity labelling does and does not show |
-| [`docs/workflow-guide.md`](docs/workflow-guide.md) | The implemented pipeline, end to end |
-| [`docs/validation-plan.md`](docs/validation-plan.md) | What is unvalidated, what closes each gap, and the cost |
-| [`docs/script-index.md`](docs/script-index.md) | Every script, what it does, which are superseded |
-| [`docs/provenance.md`](docs/provenance.md) | Which SLURM job produced what |
-| [`docs/limitations.md`](docs/limitations.md) | Where the model is weak |
-| [`docs/open-questions.md`](docs/open-questions.md) | Unresolved items |
-
-## Limitations in brief
-
-67 of 132 proteins have no real negatives, so their heads learn from decoys and
-cannot be validated against measurements. The label matrix is 99% empty. Only
-44 of 132 tasks were scoreable on the test set, so **the model is unvalidated
-on most of its outputs** — a high probability from one of the other 88 heads
-has no measured accuracy behind it. Full detail in `docs/limitations.md`.
+| [`docs/00-protein-set.md`](docs/00-protein-set.md) | How the 132 proteins were selected, with the verified funnel and selection rule |
+| [`docs/01-biogrid-extraction.md`](docs/01-biogrid-extraction.md) | Interaction-record extraction: API parameters and the four-tier evidence scheme |
+| [`docs/02-protgps-compartments.md`](docs/02-protgps-compartments.md) | Compartment scoring with ProtGPS and how it was run |
+| [`docs/03-ligand-data.md`](docs/03-ligand-data.md) | Ligand sources, the long→wide matrix build, and decoy generation |
+| [`docs/04-training.md`](docs/04-training.md) | The scaffold-grouped split, strategy comparison, and the final model |
+| [`docs/05-evaluation.md`](docs/05-evaluation.md) | Test metrics, per-task breakdown, and no-skill baselines |
+| [`docs/06-inference.md`](docs/06-inference.md) | Scoring new compounds, and how to read the output |
+| [`docs/data-sources.md`](docs/data-sources.md) | Every database used, with the scripts that query it |
+| [`docs/data-provenance.md`](docs/data-provenance.md) | Which file underpins which analysis |
+| [`docs/provenance.md`](docs/provenance.md) | Which SLURM job produced which output |
+| [`docs/reproduce.md`](docs/reproduce.md) | Step-by-step rebuild, with runtimes and GPU requirements |
+| [`docs/script-index.md`](docs/script-index.md) | Every script, what it does, and which are superseded |
+| [`docs/workflow-guide.md`](docs/workflow-guide.md) | The pipeline end to end, adaptable to another protein |

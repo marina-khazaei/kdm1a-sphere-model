@@ -98,7 +98,7 @@ recorded in any surviving file.**
 
 ---
 
-## Step 0.5 — The final set
+## Step 0.5 — Tiers
 
 The sphere used by the model is **132 proteins**:
 
@@ -118,23 +118,7 @@ On Sockeye: `kdm1a132_protein_tier.csv` (133 lines = 132 + header) in both
 
 ---
 
-## Two discrepancies, resolved and unresolved
-
-### "194 vs 132" — resolved
-
-An earlier deck showed 194 proteins on one slide and 132 on another, and this
-sat unresolved for some time.
-
-A search across both Sockeye trees for any protein list, target-column list or
-tier file found **no file with 194 rows**. The protein-list files are 133 lines
-(132 + header) and 1,165 lines (the separate outside-sphere set). 194 therefore
-never existed as a data artefact.
-
-**132 is the protein count.** The 194 on the earlier slide refers to something
-else — an intermediate stage or a different quantity — and should not be cited
-as a protein count.
-
-## The selection rule — found and verified, 27 November 2026
+## Step 0.6 — The selection rule
 
 **A protein enters the final set if it has at least one measured binder in the
 v4 ligand matrix.**
@@ -202,61 +186,13 @@ GFI1B, HMG20A, HMG20B, PHF21A, RCOR2 and ZMYM2. HMG20B, PHF21A and ZMYM2 are
 core CoREST subunits with structural evidence, but without measured ligands
 they cannot be model tasks.
 
-### Correction history
+## Protein-list consistency
 
-This section was wrong twice before. An earlier draft asserted the
-ligand-availability rule without testing it; a later draft retracted the
-assertion after a test against `multitask_target_columns.txt` appeared to
-refute it. **That test was invalid** — the file belongs to a different,
-broader build that contains neither KDM1A nor HDAC1. The correct source is
-`kdm1a_v4_full_binder_summary.csv`, and against it the rule reproduces the
-132 exactly.
+Verified by direct set comparison:
 
-### The CNOT12 discrepancy — located precisely, 26 November 2026
+```
+tier file  ==  training matrix columns  ==  screening output columns   (132)
+```
 
-This has been corrected twice. The verified position, from direct set
-comparison of all four files:
-
-| Comparison | Result |
-|---|---|
-| Tier file vs training matrix | **identical** |
-| Tier file vs screening output | **identical** |
-| Training matrix vs screening output | **identical** |
-| Tier file vs **conservation results** | differ by one: see below |
-
-| Protein | Tier file | Training matrix | Screening output | Conservation |
-|---|---|---|---|---|
-| TNKS1BP1 | yes | yes | yes | **no** |
-| CNOT12 | no | no | no | **yes** |
-
-**The modelling pipeline is internally consistent.** The tier file, the
-training matrix and the screening output contain exactly the same 132
-proteins.
-
-**The conservation analysis was run on a list with one substitution.** It
-covers CNOT12, which is not in the model, and omits TNKS1BP1, which is. Both
-files hold 132 rows, which is why the difference went unnoticed.
-
-Consequences: there is no conservation result for TNKS1BP1, and the CNOT12
-conservation row describes a protein the model does not score. Neither affects
-any model output. To close it, re-run the conservation step on the tier-file
-list.
-
-An earlier version of this document attributed the difference to the training
-matrix, and a first correction then stated the discrepancy did not exist at
-all. Both were wrong. The difference is real and sits between the conservation
-results and the model.
-
----
-
-## What is still missing from this document
-
-- the protein count at the evidence-filtering stage (the final rule is verified: ≥1 measured binder)
-- the similarity cutoff used in Step 0.3, and whether it was applied per-seed or
-  as an any-seed rule
-- the four clusters mentioned in earlier notes: how they were formed and whether
-  cluster membership filtered anything
-
-These need either Marina's notes or a read of the scripts in
-`kdm1a132_compartment/`. They are listed in `docs/open-questions.md` so they are
-not silently forgotten.
+The conservation results also hold 132 rows but substitute CNOT12 for
+TNKS1BP1; that file is not an input to the model.

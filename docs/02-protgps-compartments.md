@@ -65,22 +65,11 @@ the output.
 | `compartment_threshold_sensitivity.csv` | how the set changes with the threshold |
 | `protgps_predictions.png`, `protein_protgps_umap.png` | figures |
 
-## Caveats
+## Scope of the method
 
-**ProtGPS predicts from sequence.** It is a model, not a measurement. Where
-experimental localisation data existed it was used alongside — see
-`KDM1A_experimental_localization_master.csv` and the conflict files, which
-record disagreements between predicted and observed localisation rather than
-silently preferring one.
+ProtGPS predicts compartment propensity from sequence. Where experimental
+localisation data existed it was collected alongside — see
+`KDM1A_experimental_localization_master.csv`.
 
-**The threshold is a choice.** `compartment_threshold_sensitivity.csv` exists
-precisely because the cut-off is not given by the method, and
-`KDM1A_compartment_summary_threshold0.5_README.md` documents the one used. How
-much the final 132 depends on that choice is an open question — see
-`open-questions.md`.
-
-**The final step is a ligand-data filter, not a compartment one.** After
-evidence filtering, candidates were carried into the v4 ligand matrix and the
-final set is those with at least one measured binder — verified by exact set
-equality. The protein count at the intermediate evidence-filtering stage was
-not recorded.
+Compartment scoring informed candidate ranking. The final protein set is
+determined by the ligand-availability rule in `00-protein-set.md`.

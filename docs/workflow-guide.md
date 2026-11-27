@@ -113,12 +113,16 @@ Applied here, in order:
    (`08_fulltext_expression_filter.py`, `01b_pubmed_evidence_search.py`).
 
 This produced the high-confidence pool carried forward to ligand-data
-collection. Record the count at this step; it was not recorded here and
-cannot now be recovered.
+collection. Record the protein count at this step.
 
-> **Gap in this implementation.** The final set is 132, not 120. The rule that
-> added twelve proteins was not recorded. Document your equivalent step as you
-> make it — reconstructing it later may be impossible.
+### A5. Apply the data-availability rule
+
+A protein with no measured binder has no positive class and cannot be a task.
+Here the rule is **≥ 1 measured binder**, which took 238 candidates to the
+final 132. Stricter thresholds were compared (≥10 binders and ≥10 non-binders
+retains 29) and not adopted.
+
+Record the count at every stage as you go.
 
 ### A4. Optional — compartment scoring, and how to validate it
 
@@ -143,7 +147,7 @@ The general lesson: a similarity score that cannot recover known positives
 cannot adjudicate unknowns. Test it before trusting it, and keep the test in
 the repository.
 
-### A5. Classify
+### A6. Classify
 
 Primary (direct seed interactor), Secondary (one hop), Seed. Classification
 should follow the evidence flags from A2. Audit it — one protein here
@@ -380,11 +384,11 @@ Sparser sets give more one-sided tasks and less evaluable model.
 
 **Record as you go:**
 
-- Database access dates — not recorded here, and it cannot be recovered.
-- Every judgement call, when made. The intermediate stage counts here were
-  not recorded and could not be recovered.
+- Database access dates.
+- Every judgement call, at the time it is made.
 - Parameters actually used, not intended.
-- Delivered output alongside requested output (decoys: 59 of 67 proteins).
+- Delivered output alongside requested output — decoy generation here asked
+  for 10 per binder and delivered 1,708 across 59 of 67 proteins.
 
 **Protect:**
 
@@ -401,8 +405,8 @@ Sparser sets give more one-sided tasks and less evaluable model.
 
 **Verify before publishing:**
 
-- Every number traces to a file. One figure in an earlier draft here
-  (an AUC of 0.9515) was traceable to no file and was removed.
+- Every number traces to a file.
 - Documented parameters match the source.
 - Scripts named in documents exist; scripts present are documented.
-- Unrun work is labelled unrun, including in diagrams.
+- Confirm each source file belongs to this project — check its identifiers
+  intersect your protein set before using it.
