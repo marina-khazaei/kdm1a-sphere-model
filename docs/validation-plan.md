@@ -131,7 +131,7 @@ rather than replacing them.
 | Item | Status | Needs |
 |---|---|---|
 | TM-vec structural orthology | 5 scripts written, never run | GPU job; `tmvec_env` exists |
-| 132 per-protein hit columns | Never analysed | Analysis only, no compute |
+| 132 per-protein hit columns | **Resolved 26 Nov 2026** | — |
 | 28 `manual_review_flag` entries | Unresolved | Reading the supporting publications — scientific judgement |
 | 120 → 132 rule | Not reconstructable from files | Your notes, if any exist |
 | PR-AUC prevalence baseline | **Resolved 26 Nov 2026** | — |
@@ -147,7 +147,10 @@ looked at beyond the mean and the KDM1A column.
 1. Upload the helper script, run the pre-flight check, submit the
    outside-sphere job. *Hours, and it settles the central question.*
 2. Patch Boltz, run the CC-90011 control. *Hours.*
-3. Analyse the 132 per-protein columns. *No compute.*
+3. ~~Analyse the 132 per-protein columns.~~ **Done** — see
+   the per-protein column analysis in the companion repository. It found the selection
+   criterion was driven by the decoy-trained heads, and produced a shortlist
+   re-ranked on the 15 validated heads.
 4. Decide on cross-validated evaluation for the 88 heads. *~6 GPU-hours for
    5-fold.*
 5. Resolve the 28 review flags. *Reading time.*
