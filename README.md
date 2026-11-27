@@ -176,6 +176,7 @@ source_from_drive/  original protein-set derivation files
 | [`docs/protein-list-revision.md`](docs/protein-list-revision.md) | Original versus proposed list |
 | [`docs/model-revision-plan.md`](docs/model-revision-plan.md) | Implications and versioned retraining plan |
 | [`docs/workflow-guide.md`](docs/workflow-guide.md) | The implemented pipeline, end to end |
+| [`docs/validation-plan.md`](docs/validation-plan.md) | What is unvalidated, what closes each gap, and the cost |
 | [`docs/script-index.md`](docs/script-index.md) | Every script, what it does, which are superseded |
 | [`docs/provenance.md`](docs/provenance.md) | Which SLURM job produced what |
 | [`docs/limitations.md`](docs/limitations.md) | Where the model is weak |

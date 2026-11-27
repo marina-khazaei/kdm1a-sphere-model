@@ -66,12 +66,9 @@ documented.
 | 8 zero-negative proteins received no decoys at all | Those heads have no negatives of any kind | `03-ligand-data.md` |
 | 88 of 132 heads unscoreable on test | Most outputs unvalidated | `05-evaluation.md` |
 | Only 15 tasks have ≥10 in both classes | The interpretable cohort is 11% of outputs | `05-evaluation.md` |
-| CNOT12 in the tier file, absent from the matrix | 132 vs 131 discrepancy | `00-protein-set.md` |
 
-The CNOT12 case is worth a decision: it is in the protein set but has no
-column in the training matrix, so the model has 132 heads covering a set of
-132 of which one is not actually represented. Confirm whether CNOT12 was
-intentionally dropped at matrix-build time.
+A previously recorded CNOT12 discrepancy was checked and found not to exist:
+the tier file and the matrix cover the same 132 proteins exactly.
 
 ## 4. Revision plan
 

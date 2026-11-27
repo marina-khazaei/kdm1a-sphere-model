@@ -14,16 +14,27 @@ changes no existing value.
 | Proteins | 132 | **132** |
 | Primary | 51 | **50** |
 | Secondary | 80 | **81** |
+| Evidence-backed | — | **131 of 132** (CDKN1A is co-localization only) |
 | Seed | 1 | 1 |
 | Proteins added | — | 0 |
 | Proteins removed | — | 0 |
 | Tier changes | — | **1** |
 
-**One change: CDKN1A, Primary → Secondary.**
+**One tier change, three annotations. No protein added or removed.**
 
-| Protein | Original tier | Proposed | Reason |
+| Protein | Original | Revised | Reason |
 |---|---|---|---|
-| CDKN1A | Primary | Secondary | No direct/complex, AP-MS, proximity-labelling or cross-linking evidence recorded. All other Primary proteins carry at least one. |
+| CDKN1A | Primary | **Secondary** | Sole evidence is Co-localization — 1 publication, Low confidence. No direct, AP-MS, proximity-labelling or cross-linking record. Co-localization does not support a Primary (direct interactor) assignment. |
+| RIGI | Primary | Primary | Annotated: evidence recorded under former symbol **DDX58** (AP-MS, Medium) |
+| VARS1 | Primary | Primary | Annotated: former symbol **VARS** (AP-MS, Medium) |
+| GCN1 | Secondary | Secondary | Annotated: former symbol **GCN1L1** (proximity labelling, Medium) |
+
+CDKN1A stays in the set. Co-localization is published evidence of association,
+and the protein has 5 binders and 25 non-binders of training data; the tier was
+wrong, not the inclusion.
+
+**To restore Primary**, supply a citation for a direct KDM1A–CDKN1A
+interaction. None is present in the BioGRID extract.
 
 ## Why nothing else changed
 

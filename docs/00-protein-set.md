@@ -132,18 +132,73 @@ never existed as a data artefact.
 else — an intermediate stage or a different quantity — and should not be cited
 as a protein count.
 
-### 120 → 132 — unresolved
+### 120 → 132 — investigated 26 November 2026, and partly answered
 
-Twelve proteins appear between the 120 high-confidence set and the final 132.
-The step that added them is not documented here and should be, since it is the
-last undocumented link in the chain.
+The twelve-protein gap between the "120 high-confidence" set and the final 132
+could not be reconstructed as a documented rule. Nine candidate filters were
+tested against the master table; none leaves a remainder of twelve:
 
-### 131 vs 132 — explained
+| Candidate rule | Members of the 132 passing | Remainder |
+|---|---|---|
+| ≥2 distinct publications | 27 | 104 |
+| ≥2 interaction records | 30 | 101 |
+| High evidence confidence | 30 | 101 |
+| Direct or AP-MS evidence | 54 | 77 |
+| Proximity labelling | 86 | 45 |
+| `is_core_partner` | 24 | 107 |
+| No manual-review flag | 102 | 29 |
+| ≥2 publications or direct | 30 | 101 |
+| ≥2 records or direct | 31 | 100 |
 
-The conservation analysis covers 132 proteins; the ligand analysis covers 131.
-The difference is **CNOT12**, which is in the sphere tier file but has no column
-in the training matrix. Both numbers are correct — they refer to different
-files. State which one is meant whenever either is quoted.
+**The rule, if it was a single rule, is not recoverable from the files.**
+
+### What the test did establish
+
+Comparing the 132 against the 682 candidates that were excluded shows the set
+was **not** selected on evidence strength:
+
+| | In the 132 | Excluded |
+|---|---|---|
+| High evidence confidence | 30 (23%) | **313 (46%)** |
+| Direct / complex evidence | 12 | **264** |
+| `is_core_partner` | 24 | **172** |
+| ≥2 distinct publications | 27 (21%) | 92 (13%) |
+| Median publications | 1 | 1 |
+
+**92 excluded proteins have more published support than most of the included
+ones, and 264 excluded proteins have direct or complex-level evidence against
+12 included.** If the selection had maximised evidence quality, the set would
+look very different.
+
+What every one of the 132 does share: **ligand data.** All 132 have at least
+one measured binder (median 3). A protein with no ligand data cannot become a
+task in a binding model, however well characterised its interaction with KDM1A
+is.
+
+The most consistent reading of the evidence is therefore that the final set is
+**KDM1A-associated proteins that also had enough ligand data to train on** —
+an intersection of biological association and data availability, not a ranking
+of association strength.
+
+That is a legitimate and unavoidable engineering constraint. It should be
+stated plainly rather than described as a high-confidence partner list, because
+the two are different claims and only the first is supported.
+
+**Still open:** whether the trainability filter was applied deliberately at
+this step, and whether any protein entered by another route.
+
+### 131 vs 132 — corrected, 26 November 2026
+
+An earlier version of this document stated that the tier file and the training
+matrix differed by one protein, **CNOT12**.
+
+**That was wrong.** Direct comparison of
+`KDM1A_132proteins_with_sphere_tier.csv` against the column headers of
+`KDM1A_132proteins_training_matrix.csv` gives 132 proteins in each, with an
+empty symmetric difference. CNOT12 appears in neither file.
+
+There is no 131-versus-132 discrepancy. Both files cover the same 132
+proteins.
 
 ---
 

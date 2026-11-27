@@ -21,12 +21,31 @@ positive controls.
 | Disposition | Count |
 |---|---|
 | **Retain** — strong evidence (High confidence, or direct/XL, or ≥3 publications) | 30 |
-| **Retain** — moderate evidence (AP-MS, proximity labelling, or 2 publications) | 97 |
-| **Retain, provenance to verify** — absent from the compartment master table | 4 |
-| **Reclassify** — tier not supported by recorded evidence | 1 |
+| **Retain** — moderate evidence (AP-MS, proximity labelling, or 2 publications) | 100 |
+| **Retain** — seed protein (KDM1A itself) | 1 |
+| **Reconsider** — no method-level evidence | **1** (CDKN1A) |
 | **Exclude** | **0** |
 
-**The evidence supports retaining all 132.** One tier assignment should change.
+**131 of 132 proteins carry method-level experimental evidence.** One —
+CDKN1A — does not, and has been reclassified rather than removed.
+
+### Correction to the first pass, 26 November 2026
+
+An earlier run of this audit reported four proteins as unevidenced. That was a
+**gene-symbol join failure in the audit script, not a gap in the data.**
+
+| Protein | Former HGNC symbol | Evidence found under it |
+|---|---|---|
+| RIGI | DDX58 | AP-MS, Medium confidence, 2 records |
+| VARS1 | VARS | AP-MS, Medium confidence |
+| GCN1 | GCN1L1 | Proximity labelling, Medium confidence |
+
+The compartment master table predates these renames. All three are
+evidence-backed and retained; the audit script now resolves former symbols.
+
+KDM1A was the fourth, and it is the seed — it has no interaction record with
+itself, which is expected, not a gap. Its evidence is the LSD1–CoREST–HDAC
+structural literature (Shi 2004; You 2001; Yang 2006).
 
 ## Table columns
 
@@ -92,41 +111,73 @@ This is the genuine limitation of the protein set — not compartment distance.
 |---|---|
 | No real negative ligand data (decoy-dependent) | 66 |
 | Manual review flag set and never resolved | 28 |
-| Absent from the ProtGPS master table | 4 |
-| Primary tier with no direct/AP-MS/proximity/XL evidence | 1 |
+| Matched only via a former HGNC symbol | 3 |
+| No method-level evidence | 1 (CDKN1A) |
 
-### The one reclassification
+### CDKN1A — the single weak case
 
-**CDKN1A — Primary tier, no direct, AP-MS, proximity-labelling or
-cross-linking evidence recorded.** Every other Primary protein has at least
-one (48 of 51 by method flag; the remaining two carry High confidence from
-other evidence). CDKN1A does not.
+It is the only protein in the set with no direct, AP-MS, proximity-labelling or
+cross-linking evidence.
 
-Either reclassify it to Secondary, or attach the direct-interaction evidence
-that justifies Primary. **Your decision** — it may rest on literature not
-captured in the BioGRID extract.
+| | |
+|---|---|
+| Tier (original) | Primary |
+| Evidence confidence | **Low** — the only Low in the set |
+| Distinct publications | 1 |
+| Interaction records | 1 |
+| Method | **Co-localization** |
+| Training data | 5 binders, 25 non-binders |
 
-### Four proteins bypassed compartment scoring
+**Co-localization is not direct-interaction evidence.** It establishes that two
+proteins are observed in the same place, which is weaker than AP-MS
+(co-complex) and weaker than proximity labelling (within a labelling radius of
+each other). On the evidence recorded, Primary tier is not supportable.
 
-**GCN1, RIGI, VARS1** and **KDM1A** itself have no row in
-`KDM1A_compartment_master_table.csv`, so Step 0.2 never scored them. For
-KDM1A that is expected — it is the seed. For the other three it means they
-entered the final set without passing the compartment stage.
+**Action taken: reclassified Primary → Secondary.** It is retained in the set,
+because co-localization is published evidence of association and the protein
+carries real training data.
 
-This does not invalidate them: compartment scoring has just been shown to lack
-discriminative validity, so bypassing it removes nothing meaningful. But it is
-an undocumented route into the set and should be recorded. Note RIGI and VARS1
-also carry recent HGNC symbol changes (from DDX58 and VARS), so a
-symbol-matching failure is the most likely cause.
+**To restore Primary, supply a citation** for a direct interaction between
+KDM1A and CDKN1A. The BioGRID extract does not contain one, so it would have to
+come from literature outside that pull. It would be recorded in
+`KDM1A_final_evidence_categories_master.csv` with the reference.
 
-### Twenty-eight unresolved manual-review flags
+### Symbol renames — resolved
 
-28 proteins carry `manual_review_flag = True` in the master table with no
-recorded resolution. The flag was set during curation to mark cases needing a
-human decision; those decisions are not in the files.
+RIGI, VARS1 and GCN1 were compartment-scored and evidence-recorded under their
+former symbols DDX58, VARS and GCN1L1. The apparent gap was a lookup failure.
+Any script joining on gene symbol across these files must resolve HGNC
+renames; the audit script now does.
 
-These are not errors, but they are open items. The 26 proteins in the
-`Unresolved` evidence category overlap substantially with this group.
+### The 28 manual-review flags — what they are, and why they stay
+
+`manual_review_flag = True` marks a protein the curation pipeline could not
+categorise automatically and referred for a human decision. **It is a
+bookkeeping marker, not a quality judgement**, and the decisions were never
+written back to the file.
+
+Critically, **all 28 carry method-level experimental evidence**:
+
+| | |
+|---|---|
+| With ≥1 of direct / AP-MS / proximity / XL | **28 of 28** |
+| High confidence | 4 |
+| Medium confidence | 24 |
+| Evidence category `Unresolved` | 26 |
+| Primary / Secondary | 5 / 23 |
+
+The genes: ACACA, AHNAK, BCR, BIRC6, CHD4, CHD8, DCTN1, DENND4C, EML4, EPS15,
+FLNB, HSPA1A, HSPA1B, HUWE1, KIF5B, KMT2B, KMT2D, LRBA, MED12, MYCBP2, RANBP2,
+SEC16A, TAF1, TET1, TP53BP1, UBR4, UBR5, UTRN.
+
+Several are well-characterised chromatin proteins — CHD4, CHD8, KMT2B, KMT2D,
+TAF1, MED12 — and several carry substantial ligand training data. **Removing
+them would delete evidenced proteins on the basis of an unfinished
+housekeeping step.** They are retained.
+
+What remains open is the curation decision itself: assigning each a final
+evidence category in place of `Unresolved`. That requires reading the
+supporting publications and is a scientific judgement, not a computation.
 
 ### Sixty-six with no real negatives
 

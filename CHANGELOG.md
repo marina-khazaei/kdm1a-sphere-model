@@ -44,13 +44,30 @@
   and not a model input. No retraining is implied.*
 - Original files. Every original remains in place and unmodified.
 
+### Applied after review
+- **CDKN1A reclassified Primary → Secondary.** Sole evidence is
+  Co-localization (1 publication, Low confidence), which does not support a
+  direct-interactor tier. Retained in the set. *Supply a direct-interaction
+  citation to restore Primary.*
+- **RIGI, VARS1, GCN1: evidence recovered.** An earlier pass reported them as
+  unevidenced; that was a gene-symbol join failure. They are recorded under
+  DDX58, VARS and GCN1L1 respectively, all Medium confidence with AP-MS or
+  proximity labelling. The audit script now resolves HGNC renames.
+- **131 of 132 proteins carry method-level experimental evidence.** No protein
+  was removed.
+- **CNOT12 discrepancy withdrawn.** The tier file and training matrix were
+  compared directly: both contain the same 132 proteins, symmetric difference
+  empty. CNOT12 is in neither. The previously documented 131-vs-132 mismatch
+  does not exist.
+
 ### Open — requires your decision
-- CDKN1A tier: reclassify to Secondary, or supply the direct-interaction
-  evidence supporting Primary.
 - The 120 → 132 rule: supply it, or it is documented as unreconstructable.
-- GCN1, RIGI, VARS1: confirm intentional inclusion without compartment scoring.
-- 28 unresolved `manual_review_flag` entries.
-- CNOT12: in the protein set, absent from the training matrix.
+- The 28 `manual_review_flag` entries: all 28 carry method-level evidence and
+  are retained. What is outstanding is assigning each a final evidence
+  category in place of `Unresolved`, which requires reading the supporting
+  publications.
+- CDKN1A: supply a direct-interaction citation to restore Primary, or leave as
+  Secondary.
 - Repository name `kdm1a-condensate-project` still carries the framing removed
   from its contents. Rename if wanted.
 
