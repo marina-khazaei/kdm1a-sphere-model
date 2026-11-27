@@ -132,61 +132,83 @@ never existed as a data artefact.
 else — an intermediate stage or a different quantity — and should not be cited
 as a protein count.
 
-### 120 → 132 — investigated 26 November 2026, and partly answered
+## The selection rule — found and verified, 27 November 2026
 
-The twelve-protein gap between the "120 high-confidence" set and the final 132
-could not be reconstructed as a documented rule. Nine candidate filters were
-tested against the master table; none leaves a remainder of twelve:
+**A protein enters the final set if it has at least one measured binder in the
+v4 ligand matrix.**
 
-| Candidate rule | Members of the 132 passing | Remainder |
+Verified by exact set equality:
+
+```
+{ proteins in kdm1a_v4_full_binder_summary.csv with N_binders >= 1 }
+      ==  { the 132 proteins in KDM1A_132proteins_with_sphere_tier.csv }
+                                                                  -> True
+```
+
+All 132 appear in the v4 summary with **identical** binder and non-binder
+counts (132 of 132 match exactly). No protein in the tier file is absent from
+the v4 summary.
+
+### The funnel
+
+| Stage | Count | Source |
 |---|---|---|
-| ≥2 distinct publications | 27 | 104 |
-| ≥2 interaction records | 30 | 101 |
-| High evidence confidence | 30 | 101 |
-| Direct or AP-MS evidence | 54 | 77 |
-| Proximity labelling | 86 | 45 |
-| `is_core_partner` | 24 | 107 |
-| No manual-review flag | 102 | 29 |
-| ≥2 publications or direct | 30 | 101 |
-| ≥2 records or direct | 31 | 100 |
+| Interaction candidates scored by ProtGPS | 813 | `KDM1A_compartment_master_table.csv` |
+| Proteins carried into the v4 ligand matrix | 238 | `kdm1a_v4_full_binder_summary.csv` |
+| **With ≥ 1 measured binder — the final set** | **132** | `KDM1A_132proteins_with_sphere_tier.csv` |
+| Dropped: zero measured binders | 106 | 11 of these had non-binder data only |
 
-**The rule, if it was a single rule, is not recoverable from the files.**
+228 of the 238 are among the 813 candidates.
 
-### What the test did establish
+### Why ≥ 1 and not something stricter
 
-Comparing the 132 against the 682 candidates that were excluded shows the set
-was **not** selected on evidence strength:
+A protein with no measured binder cannot be a task in a binding classifier —
+there is no positive class to learn. The threshold is the minimum that makes a
+task well-posed.
 
-| | In the 132 | Excluded |
-|---|---|---|
-| High evidence confidence | 30 (23%) | **313 (46%)** |
-| Direct / complex evidence | 12 | **264** |
-| `is_core_partner` | 24 | **172** |
-| ≥2 distinct publications | 27 (21%) | 92 (13%) |
-| Median publications | 1 | 1 |
+Stricter thresholds were explored and not adopted.
+`kdm1a_filter_support_threshold_colab.py` implements **≥ 10 binders AND ≥ 10
+non-binders**, which on the same data retains only **29** proteins;
+`KDM1A_support_threshold_comparison.xlsx` records the comparison. On this
+data the thresholds give:
 
-**92 excluded proteins have more published support than most of the included
-ones, and 264 excluded proteins have direct or complex-level evidence against
-12 included.** If the selection had maximised evidence quality, the set would
-look very different.
+| Rule | Proteins retained |
+|---|---|
+| ≥ 1 binder (**adopted**) | **132** |
+| ≥ 2 binders | 91 |
+| ≥ 3 binders | 71 |
+| ≥ 5 binders | 48 |
+| ≥ 10 binders | 37 |
+| ≥ 10 binders and ≥ 10 non-binders | 29 |
 
-Every one of the 132 does have ligand data — all have at least one measured
-binder, median 3 — and a protein with none cannot become a task in a binding
-model. That makes ligand availability a **necessary** condition for inclusion.
+The permissive threshold maximises neighbourhood coverage at the cost of
+per-task reliability, and that trade-off is visible downstream: 67 of the 132
+have no measured negatives, 88 task heads could not be evaluated, and only 15
+are well-powered. See `05-evaluation.md`.
 
-**It is not established as the selecting rule.** A test of that hypothesis on
-27 November 2026 was invalid: it compared the candidate list against
-`multitask_target_columns.txt`, which describes a different, broader build
-containing neither KDM1A nor HDAC1. The test proved nothing, and the
-conclusion drawn from it is withdrawn.
+### What this means for the protein set
 
-**The honest position: why the other 682 candidates were excluded cannot be
-recovered from the files in this project.** What is established is only what
-they were *not* selected on — evidence strength, since the excluded group is
-substantially better evidenced.
+The 132 is **KDM1A-associated proteins that have at least one measured
+ligand** — an intersection of biological association with data availability.
+It is not a ranking of association strength, and it should not be described as
+one. The excluded candidates are on average better evidenced: 46% High
+confidence against 23%, and 264 with direct or complex-level evidence against
+12. They were excluded for lacking ligand data, not for weak evidence.
 
-Recovering the actual rule needs either a record of the decision or the
-intermediate files from that stage.
+This also explains why seven of the twelve seed proteins are absent — GFI1,
+GFI1B, HMG20A, HMG20B, PHF21A, RCOR2 and ZMYM2. HMG20B, PHF21A and ZMYM2 are
+core CoREST subunits with structural evidence, but without measured ligands
+they cannot be model tasks.
+
+### Correction history
+
+This section was wrong twice before. An earlier draft asserted the
+ligand-availability rule without testing it; a later draft retracted the
+assertion after a test against `multitask_target_columns.txt` appeared to
+refute it. **That test was invalid** — the file belongs to a different,
+broader build that contains neither KDM1A nor HDAC1. The correct source is
+`kdm1a_v4_full_binder_summary.csv`, and against it the rule reproduces the
+132 exactly.
 
 ### The CNOT12 discrepancy — located precisely, 26 November 2026
 

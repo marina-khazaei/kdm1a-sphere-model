@@ -1,5 +1,41 @@
 # Changelog
 
+## 2026-11-27 (later) — independent audit
+
+### Selection rule recovered and verified
+- **The 132 are exactly the proteins in the v4 ligand matrix with at least one
+  measured binder.** Verified by set equality against
+  `kdm1a_v4_full_binder_summary.csv` (238 proteins); all 132 per-protein
+  counts match. Funnel: 813 candidates -> 238 with ligand data -> 132 with
+  >=1 binder.
+- The earlier retraction of this explanation is **itself withdrawn**. It had
+  been tested against `multitask_target_columns.txt`, which belongs to a
+  different build.
+- Stricter thresholds were explored and not adopted:
+  `kdm1a_filter_support_threshold_colab.py` implements >=10 binders and >=10
+  non-binders, which retains 29.
+
+### Cross-project contamination identified
+- `Evidence_Long_Format.csv`, `Target_Mapping.csv`,
+  `multitask_target_columns.txt`, `target_column_support_counts.csv` and
+  `multitask_build_summary.csv` belong to the **apoptosis / cell-death**
+  stream, not this project. Recorded in `docs/data-provenance.md`.
+- No model, dataset or result was affected; the contamination reached only
+  explanatory text and one discarded exploratory comparison.
+
+### Added
+- `docs/audit-report.md` — 14 errors, root causes, error-impact analysis,
+  independent QC, and what remains supported.
+- `docs/data-provenance.md` — dataset-to-analysis mapping and an
+  other-projects exclusion list.
+- `scripts/00_protein_set/verify_selection_rule.py` — independent
+  re-derivation of the 132; exits non-zero on mismatch.
+- `results/kdm1a_v4_full_binder_summary.csv`.
+
+### Regenerated
+- Nothing. No model output, dataset, split, checkpoint or metric depended on
+  any of the errors; all lay in documentation or in analysis that fed nothing.
+
 ## 2026-11-27 — retraction and correction
 
 ### Retracted

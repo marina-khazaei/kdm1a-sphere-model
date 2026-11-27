@@ -16,6 +16,8 @@ produced the results here.**
 | `build_813_sequences.py` | Assemble FASTA for the 813 candidates | Current |
 | `run_protgps_inference.py` | ProtGPS compartment scoring | Current |
 | `submit_protgps_inference.sh` | SLURM wrapper for the above | Current |
+| `kdm1a_filter_support_threshold_colab.py` | Support-threshold filter (>=10 binders AND >=10 non-binders). **Explored, not adopted** - retains 29; the set uses >=1 binder | Reference |
+| `verify_selection_rule.py` | Independently re-derives the 132 from the v4 ligand summary | Current |
 | `01b_pubmed_evidence_search.py` | Literature evidence for candidate proteins | Current |
 | `03c_opencell_secondary_extract.py` | OpenCell localisation data for secondary-sphere candidates | Supporting |
 | `05_barnes_bioid_extract.py` | BioID proximity-labelling data from Barnes et al. | Supporting |

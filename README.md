@@ -3,9 +3,8 @@
 ## Scope
 
 The model predicts, for a given molecule, a binding probability against each of
-132 proteins selected for association with KDM1A. The protein set was derived
-from interaction evidence in BioGRID and related databases, filtered on method
-quality and literature support — see `docs/00-protein-set.md` for the
+132 proteins selected for association with KDM1A. The protein set was derived from interaction evidence in BioGRID and related
+databases, then restricted to proteins with at least one measured ligand — see `docs/00-protein-set.md` for the
 derivation and `docs/protein-evidence-audit.md` for a per-protein evidence
 audit.
 
@@ -154,6 +153,8 @@ scripts/
 | [`docs/protein-evidence-audit.md`](docs/protein-evidence-audit.md) | Per-protein evidence, inconsistencies, disposition |
 | [`docs/protein-list-revision.md`](docs/protein-list-revision.md) | Original versus proposed list |
 | [`docs/model-revision-plan.md`](docs/model-revision-plan.md) | Implications and versioned retraining plan |
+| [`docs/audit-report.md`](docs/audit-report.md) | Independent audit: 14 errors found, root causes, impact analysis |
+| [`docs/data-provenance.md`](docs/data-provenance.md) | Which dataset underpins which analysis, and which files belong to other projects |
 | [`docs/review-flags.md`](docs/review-flags.md) | The 25 unresolved curation flags: what evidence they have, why a literature read is needed |
 | [`docs/verification-report.md`](docs/verification-report.md) | Every figure re-derived from source; 45 checked, 0 mismatches |
 | [`docs/literature-evidence.md`](docs/literature-evidence.md) | Curated PMID-backed evidence, and what proximity labelling does and does not show |
