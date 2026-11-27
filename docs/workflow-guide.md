@@ -379,7 +379,7 @@ Sparser sets give more one-sided tasks and less evaluable model.
 
 **Protect:**
 
-- The trained checkpoint — copy off purgeable scratch immediately. It is 108 MB
+- The trained checkpoint — copy off purgeable scratch to backed-up storage. It is 108 MB
   and nothing downstream can be reproduced without it.
 - The reserved test set — score once.
 - Original result files — never overwrite; version in parallel.

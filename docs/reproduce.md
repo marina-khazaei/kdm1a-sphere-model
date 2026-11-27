@@ -89,14 +89,14 @@ in every downstream file, with no error.
 
 ---
 
-## What you cannot reproduce without the checkpoint
+## The checkpoint
 
-Everything downstream of stage 4. The checkpoint is at
+Everything downstream of stage 4 needs it.
 
 ```
-/scratch/st-hkilgo01-1/mkhaza01/kdm1a132_scafstrat_decoy_12580224/
-  strategy_runs/final_model/lightning_logs/version_0/checkpoints/epoch=5-step=1938.ckpt
+/arc/project/st-hkilgo01-1/mkhaza01/checkpoints/epoch=5-step=1938.ckpt
 ```
 
-**on scratch, which is purged on a schedule, and not yet copied to
-`/arc/project/`.** Short of retraining, it is irreplaceable.
+108 MB, on backed-up project storage. A second copy remains in the original
+job directory on scratch, which is purged on a schedule; the `/arc/project`
+path is the durable one.
