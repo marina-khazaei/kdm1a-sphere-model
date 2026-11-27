@@ -187,18 +187,40 @@ the two are different claims and only the first is supported.
 **Still open:** whether the trainability filter was applied deliberately at
 this step, and whether any protein entered by another route.
 
-### 131 vs 132 — corrected, 26 November 2026
+### The CNOT12 discrepancy — located precisely, 26 November 2026
 
-An earlier version of this document stated that the tier file and the training
-matrix differed by one protein, **CNOT12**.
+This has been corrected twice. The verified position, from direct set
+comparison of all four files:
 
-**That was wrong.** Direct comparison of
-`KDM1A_132proteins_with_sphere_tier.csv` against the column headers of
-`KDM1A_132proteins_training_matrix.csv` gives 132 proteins in each, with an
-empty symmetric difference. CNOT12 appears in neither file.
+| Comparison | Result |
+|---|---|
+| Tier file vs training matrix | **identical** |
+| Tier file vs screening output | **identical** |
+| Training matrix vs screening output | **identical** |
+| Tier file vs **conservation results** | differ by one: see below |
 
-There is no 131-versus-132 discrepancy. Both files cover the same 132
+| Protein | Tier file | Training matrix | Screening output | Conservation |
+|---|---|---|---|---|
+| TNKS1BP1 | yes | yes | yes | **no** |
+| CNOT12 | no | no | no | **yes** |
+
+**The modelling pipeline is internally consistent.** The tier file, the
+training matrix and the screening output contain exactly the same 132
 proteins.
+
+**The conservation analysis was run on a list with one substitution.** It
+covers CNOT12, which is not in the model, and omits TNKS1BP1, which is. Both
+files hold 132 rows, which is why the difference went unnoticed.
+
+Consequences: there is no conservation result for TNKS1BP1, and the CNOT12
+conservation row describes a protein the model does not score. Neither affects
+any model output. To close it, re-run the conservation step on the tier-file
+list.
+
+An earlier version of this document attributed the difference to the training
+matrix, and a first correction then stated the discrepancy did not exist at
+all. Both were wrong. The difference is real and sits between the conservation
+results and the model.
 
 ---
 

@@ -1,5 +1,56 @@
 # Changelog
 
+## 2026-11-26 (later) — autonomous verification pass
+
+### Verified
+- **45 quantitative claims re-derived from source files. 0 mismatches.**
+- **8 of 8 committed scripts executed end to end; all passed.**
+- All committed Python parses; all shell/SLURM syntactically valid.
+- FAD result re-run against cached structures: 6X0/5LHH at 3.40 A, 29 pairs.
+  2XAJ returns 1.50 A for a covalent adduct, validating the distance bands.
+
+### Added
+- `docs/verification-report.md` — what was checked, and the ten errors found.
+- `docs/literature-evidence.md` — the curated PMID-backed evidence files, and
+  what proximity labelling does and does not demonstrate.
+- `results/KDM1A_module_literature_evidence.csv` (19 publications, 24 genes),
+  `KDM1A_spatial_neighbourhood_paper_evidence.csv`,
+  `KDM1A_final_evidence_categories_master.csv`,
+  `conservation_results_132_ranked.csv`.
+- Conservation stage documented from verified output: 83 Strong, 39 Moderate,
+  10 Weak; co-orthologues in 30; KDM1A ranks 49 of 132.
+- Per-protein column analysis of the screening output
+  (`14-per-protein-column-analysis.md`).
+
+### Corrected
+- **CNOT12, located precisely.** Tier file, training matrix and screening
+  output are identical. The *conservation results* differ: they contain
+  CNOT12 and omit TNKS1BP1. *An earlier correction said the discrepancy did
+  not exist; that was itself wrong.*
+- **Seven of twelve seed proteins are not in the model** — GFI1, GFI1B,
+  HMG20A, HMG20B, PHF21A, RCOR2, ZMYM2. HMG20B, PHF21A and ZMYM2 are core
+  CoREST subunits with structural evidence. The five that are modelled are the
+  five with substantial ligand data. *This is the clearest confirmation that
+  the 132 are association intersected with ligand-data availability.*
+
+### Triaged
+- 29 manual-review flags (not 28; the symbol fix added one). 4 resolvable from
+  recorded evidence; **25 need the supporting publications read** and are
+  listed. All 29 carry method-level evidence and none was removed.
+
+### Decisions taken without consultation
+- Retained all 132 proteins. No protein failed the inclusion criteria.
+- Reclassified CDKN1A Primary to Secondary on recorded evidence
+  (co-localization only).
+- Did not remove the manual-review-flagged proteins: all carry method-level
+  evidence, and the flag is a bookkeeping marker.
+- Did not re-run the conservation step to fix the CNOT12/TNKS1BP1
+  substitution: it needs cluster time and changes no model output.
+
+### Unchanged
+- The model, datasets, splits, checkpoint, configurations and all results.
+- Every original file.
+
 ## 2026-11-26 — evidence audit and documentation review
 
 ### Reviewed

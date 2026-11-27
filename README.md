@@ -175,6 +175,8 @@ source_from_drive/  original protein-set derivation files
 | [`docs/protein-evidence-audit.md`](docs/protein-evidence-audit.md) | Per-protein evidence, inconsistencies, disposition |
 | [`docs/protein-list-revision.md`](docs/protein-list-revision.md) | Original versus proposed list |
 | [`docs/model-revision-plan.md`](docs/model-revision-plan.md) | Implications and versioned retraining plan |
+| [`docs/verification-report.md`](docs/verification-report.md) | Every figure re-derived from source; 45 checked, 0 mismatches |
+| [`docs/literature-evidence.md`](docs/literature-evidence.md) | Curated PMID-backed evidence, and what proximity labelling does and does not show |
 | [`docs/workflow-guide.md`](docs/workflow-guide.md) | The implemented pipeline, end to end |
 | [`docs/validation-plan.md`](docs/validation-plan.md) | What is unvalidated, what closes each gap, and the cost |
 | [`docs/script-index.md`](docs/script-index.md) | Every script, what it does, which are superseded |
