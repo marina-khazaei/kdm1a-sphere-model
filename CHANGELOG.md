@@ -41,7 +41,7 @@
 ### Decisions taken without consultation
 - Retained all 132 proteins. No protein failed the inclusion criteria.
 - Reclassified CDKN1A Primary to Secondary on recorded evidence
-  (co-localization only).
+  (co-localization only). **Applied to the current tier file 27 Nov 2026.**
 - Did not remove the manual-review-flagged proteins: all carry method-level
   evidence, and the flag is a bookkeeping marker.
 - Did not re-run the conservation step to fix the CNOT12/TNKS1BP1
@@ -117,8 +117,8 @@
   are retained. What is outstanding is assigning each a final evidence
   category in place of `Unresolved`, which requires reading the supporting
   publications.
-- CDKN1A: supply a direct-interaction citation to restore Primary, or leave as
-  Secondary.
+- CDKN1A: **reclassified to Secondary, applied.** A direct-interaction
+  citation would be needed to restore Primary.
 - Repository name `kdm1a-condensate-project` still carries the framing removed
   from its contents. Rename if wanted.
 

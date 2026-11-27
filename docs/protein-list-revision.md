@@ -68,9 +68,13 @@ existing script until you approve otherwise.
 
 ## Status
 
-**Proposed, not applied.** The model, datasets and all results continue to use
-the original tier file. Nothing downstream changes unless you approve the
-CDKN1A reclassification.
+**Applied 27 November 2026.** `results/KDM1A_132proteins_sphere_tier_CURRENT.csv`
+carries CDKN1A as Secondary; `..._ORIGINAL.csv` preserves the original
+unmodified.
+
+The model, datasets and all results are unaffected: tier is descriptive
+metadata and is not read by the matrix builder, the model or inference. No
+retraining is implied.
 
 Because CDKN1A stays in the set either way, this change does **not** affect
 the training matrix, model output dimensions, or any result. It affects only

@@ -1,17 +1,5 @@
 # kdm1a-sphere-model
 
-A multi-task graph neural network that scores a molecule against **132 proteins
-in the KDM1A-associated protein set** at once. One molecule in, 132
-binding probabilities out.
-
-Marina Khazaei · Kilgore Lab, UBC Faculty of Pharmaceutical Sciences
-Compute: UBC ARC Sockeye, allocation `st-hkilgo01-1`
-
-This repository covers building the model. For the virtual screen and
-downstream work, see `kdm1a-condensate-project`.
-
----
-
 ## Scope
 
 The model predicts, for a given molecule, a binding probability against each of
@@ -120,14 +108,6 @@ columns.
 order of the 132 output heads, with KDM1A last. Reordering it mislabels every
 probability in every downstream file and raises no error.
 
-### Reading the scores
-
-A probability near 0.5 is not a binding prediction — applied to a random
-commercial library, about 24% of compounds clear KDM1A ≥ 0.5. Rank on
-`KDM1A_probability` or the individual protein columns; the mean across all 132
-is useful for selecting a subset but has almost no spread within one
-(0.50–0.57 among screened hits), so it cannot order compounds.
-
 ### Key data files
 
 | File | What it is |
@@ -155,7 +135,6 @@ scripts/
   02_ligand_data/   fetch, merge, build the matrix
   03_training/      decoys, split, strategy comparison, final retrain
   04_inference/     scoring new compounds; defines TASK_COLS
-source_from_drive/  original protein-set derivation files
 ```
 
 ## Documentation
@@ -175,6 +154,7 @@ source_from_drive/  original protein-set derivation files
 | [`docs/protein-evidence-audit.md`](docs/protein-evidence-audit.md) | Per-protein evidence, inconsistencies, disposition |
 | [`docs/protein-list-revision.md`](docs/protein-list-revision.md) | Original versus proposed list |
 | [`docs/model-revision-plan.md`](docs/model-revision-plan.md) | Implications and versioned retraining plan |
+| [`docs/review-flags.md`](docs/review-flags.md) | The 25 unresolved curation flags: what evidence they have, why a literature read is needed |
 | [`docs/verification-report.md`](docs/verification-report.md) | Every figure re-derived from source; 45 checked, 0 mismatches |
 | [`docs/literature-evidence.md`](docs/literature-evidence.md) | Curated PMID-backed evidence, and what proximity labelling does and does not show |
 | [`docs/workflow-guide.md`](docs/workflow-guide.md) | The implemented pipeline, end to end |
@@ -191,7 +171,3 @@ cannot be validated against measurements. The label matrix is 99% empty. Only
 44 of 132 tasks were scoreable on the test set, so **the model is unvalidated
 on most of its outputs** — a high probability from one of the other 88 heads
 has no measured accuracy behind it. Full detail in `docs/limitations.md`.
-
-## Contact
-
-Marina Khazaei · Kilgore Lab, University of British Columbia

@@ -4,7 +4,7 @@ The first data-gathering step. Everything downstream inherits whatever this
 stage included or excluded, so it is documented here in more detail than its
 size suggests.
 
-Source script: `01_biogrid_extract.py` (Google Drive, KDM1A_compartment project
+Source script: `01_biogrid_extract.py` (KDM1A_compartment project
 folder). Run on 22 July 2026.
 
 ---

@@ -80,7 +80,7 @@ the tier file and the matrix cover the same 132 proteins exactly.
 | 2 | Add the per-protein audit table | **Done** |
 | 3 | Produce the revised tier file alongside the original | **Done** |
 | 4 | State evidence depth as a limitation | **Done** |
-| 5 | Apply CDKN1A reclassification to the tier file | **Awaiting your approval** |
+| 5 | Apply CDKN1A reclassification to the tier file | **Done, 27 Nov 2026** |
 | 6 | Document the 120 → 132 rule | **Needs your input** |
 | 7 | Resolve the 28 manual-review flags | **Needs your input** |
 | 8 | Note why GCN1, RIGI, VARS1 bypassed compartment scoring | **Needs your confirmation** |

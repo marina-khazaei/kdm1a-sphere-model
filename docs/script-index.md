@@ -35,8 +35,8 @@ the tiers combine them.
 | `01_biogrid_extract.py` | Primary interactor pull from the BioGRID API | Current |
 | `02_biogrid_secondary_extract.py` | Second-shell interactors | Current |
 
-Both originated in Google Drive. `01_biogrid_extract.py` was recovered from
-Drive bytes and verified to parse (458 lines).
+Both were developed locally. `01_biogrid_extract.py` was verified to parse
+(458 lines).
 
 ## `scripts/02_ligand_data/` — building the matrix
 

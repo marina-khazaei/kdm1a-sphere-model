@@ -133,12 +133,14 @@ proteins are observed in the same place, which is weaker than AP-MS
 (co-complex) and weaker than proximity labelling (within a labelling radius of
 each other). On the evidence recorded, Primary tier is not supportable.
 
-**Action taken: reclassified Primary → Secondary.** It is retained in the set,
+**Applied 27 November 2026: reclassified Primary → Secondary** in
+`results/KDM1A_132proteins_sphere_tier_CURRENT.csv`. The unmodified original
+is alongside as `..._ORIGINAL.csv`. It is retained in the set,
 because co-localization is published evidence of association and the protein
 carries real training data.
 
-**To restore Primary, supply a citation** for a direct interaction between
-KDM1A and CDKN1A. The BioGRID extract does not contain one, so it would have to
+This is now the repository's current classification. To restore Primary a
+citation would be needed for a direct interaction between KDM1A and CDKN1A. The BioGRID extract does not contain one, so it would have to
 come from literature outside that pull. It would be recorded in
 `KDM1A_final_evidence_categories_master.csv` with the reference.
 

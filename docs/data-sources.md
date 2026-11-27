@@ -11,9 +11,10 @@ KDM1A interactors; exact parameters and the four-tier evidence scheme are in
 Scripts: `scripts/01_biogrid/01_biogrid_extract.py`,
 `02_biogrid_secondary_extract.py`.
 
-Both originated in Google Drive rather than on Sockeye.
-`01_biogrid_extract.py` was recovered from Drive and verified to parse (458
-lines). Supporting extracts are in `source_from_drive/`.
+Both were developed locally rather than on Sockeye. `01_biogrid_extract.py`
+was verified to parse (458 lines). The supporting extracts
+(`biogrid_invitro_direct_candidates.csv`, `kdm1a_all_evidence_merged.csv`,
+`kdm1a_master_protein_level.csv`) are in `results/`.
 
 **Known ambiguity:** the evidence filter has an unresolved case-sensitivity
 question with two defensible readings. An `Experimental_System` value count
