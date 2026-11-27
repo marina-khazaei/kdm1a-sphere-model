@@ -6,6 +6,7 @@ on **26 November 2026**. This records what was checked, how, and what failed.
 | | |
 |---|---|
 | Figures cross-checked against source | **45** |
+| Claims retracted on re-examination | **2** (items 11–12 below) |
 | Mismatches | **0** |
 | Committed scripts executed end to end | **8 of 8 passed** |
 | Committed `.py` files parsing | all |
@@ -68,7 +69,10 @@ than by reading.
 | 9 | The screening document named a prep script that does not exist under that name | Corrected to the real filename |
 | 10 | Two `.py` files could not be parsed | Colab `!pip` magic; commented out, dependency moved to `environment.yml` |
 
-Items 1, 6 and 8 are the ones that mattered: the first would have overstated
+| 11 | The 132 described as selected by ligand-data availability | **Retracted.** The supporting test used `multitask_target_columns.txt`, a different build lacking KDM1A and HDAC1. The exclusion rule is not recoverable |
+| 12 | 428,013 measurements / 1,721 targets presented as the matrix's provenance | Relabelled: that summary describes a broader intermediate build whose per-protein counts differ from the final matrix |
+
+Items 1, 6, 8 and 11 are the ones that mattered: the first would have overstated
 performance by roughly 0.2 AUC, the second would have removed three
 evidence-backed proteins, and the third was a correction that over-corrected.
 

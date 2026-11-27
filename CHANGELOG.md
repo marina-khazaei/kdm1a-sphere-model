@@ -1,5 +1,44 @@
 # Changelog
 
+## 2026-11-27 — retraction and correction
+
+### Retracted
+- **The explanation that the 132 were selected by ligand-data availability.**
+  The supporting test was invalid: it compared the candidate list against
+  `multitask_target_columns.txt`, which describes a different, broader build
+  containing neither KDM1A nor HDAC1. *Why 682 candidates were excluded is not
+  recoverable from the files in this project.* What remains established is
+  only what they were not selected on: evidence strength.
+
+### Corrected
+- **`multitask_build_summary.csv` describes an intermediate build, not the
+  final matrix.** Its 1,721-target companion list lacks KDM1A and HDAC1, and
+  per-protein counts differ from the final matrix (RBBP4: 2 binders there,
+  676 in the matrix). The 428,013 / 1,721 / 293,346 figures are now labelled
+  as upstream provenance rather than as the matrix's composition. The matrix's
+  own counts — 29,512 compounds, 28,572 positives, 10,797 negatives — were
+  read directly from the file and are unaffected.
+- **`Evidence_Long_Format.csv` belongs to the cell-death dataset**
+  (RIPK1, PARP1, caspases; 54,773 rows, 27 targets, zero overlap with the
+  132) and is not evidence for this project.
+
+### Applied
+- CDKN1A reclassified Primary → Secondary in
+  `results/KDM1A_132proteins_sphere_tier_CURRENT.csv`; the unmodified original
+  is kept as `..._ORIGINAL.csv`. Model unaffected — tier is metadata.
+
+### Added
+- `docs/review-flags.md` — all 25 unresolved curation flags tabulated with
+  method, experimental system, publication and record counts, and ligand data,
+  plus what a literature read would settle.
+
+### Repository 1 housekeeping
+- README: removed the title block, the score-reading subsection and the
+  contact section. The score-reading caution remains in `docs/06-inference.md`
+  and `docs/limitations.md`.
+- Former external-storage folder folded into `scripts/01_biogrid/` and
+  `results/`; all external-storage references removed.
+
 ## 2026-11-26 (later) — autonomous verification pass
 
 ### Verified
@@ -30,8 +69,8 @@
 - **Seven of twelve seed proteins are not in the model** — GFI1, GFI1B,
   HMG20A, HMG20B, PHF21A, RCOR2, ZMYM2. HMG20B, PHF21A and ZMYM2 are core
   CoREST subunits with structural evidence. The five that are modelled are the
-  five with substantial ligand data. *This is the clearest confirmation that
-  the 132 are association intersected with ligand-data availability.*
+  five with substantial ligand data. *The reason for the omission is not
+  recorded in the files.*
 
 ### Triaged
 - 29 manual-review flags (not 28; the symbol fix added one). 4 resolvable from

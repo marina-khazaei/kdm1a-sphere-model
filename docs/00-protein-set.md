@@ -170,22 +170,23 @@ ones, and 264 excluded proteins have direct or complex-level evidence against
 12 included.** If the selection had maximised evidence quality, the set would
 look very different.
 
-What every one of the 132 does share: **ligand data.** All 132 have at least
-one measured binder (median 3). A protein with no ligand data cannot become a
-task in a binding model, however well characterised its interaction with KDM1A
-is.
+Every one of the 132 does have ligand data — all have at least one measured
+binder, median 3 — and a protein with none cannot become a task in a binding
+model. That makes ligand availability a **necessary** condition for inclusion.
 
-The most consistent reading of the evidence is therefore that the final set is
-**KDM1A-associated proteins that also had enough ligand data to train on** —
-an intersection of biological association and data availability, not a ranking
-of association strength.
+**It is not established as the selecting rule.** A test of that hypothesis on
+27 November 2026 was invalid: it compared the candidate list against
+`multitask_target_columns.txt`, which describes a different, broader build
+containing neither KDM1A nor HDAC1. The test proved nothing, and the
+conclusion drawn from it is withdrawn.
 
-That is a legitimate and unavoidable engineering constraint. It should be
-stated plainly rather than described as a high-confidence partner list, because
-the two are different claims and only the first is supported.
+**The honest position: why the other 682 candidates were excluded cannot be
+recovered from the files in this project.** What is established is only what
+they were *not* selected on — evidence strength, since the excluded group is
+substantially better evidenced.
 
-**Still open:** whether the trainability filter was applied deliberately at
-this step, and whether any protein entered by another route.
+Recovering the actual rule needs either a record of the decision or the
+intermediate files from that stage.
 
 ### The CNOT12 discrepancy — located precisely, 26 November 2026
 
