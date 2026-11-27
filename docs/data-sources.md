@@ -1,107 +1,40 @@
 # Data sources
 
-Where every input came from, and what to know before re-pulling it.
+Every external database used, and the scripts that query it.
 
-## Protein interactions — BioGRID
+## Rule
 
-Public protein–protein interaction database. Queried through the REST API for
-KDM1A interactors; exact parameters and the four-tier evidence scheme are in
-`01-biogrid-extraction.md`.
+Each source is pulled separately and merged, so a failure in one does not
+silently truncate the others. Record the access date on any future pull —
+ChEMBL and BindingDB grow over time, so a later pull will not reproduce this
+matrix exactly.
 
-Scripts: `scripts/01_biogrid/01_biogrid_extract.py`,
-`02_biogrid_secondary_extract.py`.
+## Sources
 
-Both were developed locally rather than on Sockeye. `01_biogrid_extract.py`
-was verified to parse (458 lines). The supporting extracts
-(`biogrid_invitro_direct_candidates.csv`, `kdm1a_all_evidence_merged.csv`,
-`kdm1a_master_protein_level.csv`) are in `results/`.
+| Source | Purpose | Scripts |
+|---|---|---|
+| **BioGRID** | Protein–protein interaction records for KDM1A | `scripts/01_biogrid/01_biogrid_extract.py`, `02_biogrid_secondary_extract.py` |
+| **IntAct, OpenCell, Complex Portal, Barnes 2022 BioID** | Secondary-sphere interaction candidates | `scripts/00_protein_set/10_build_secondary_sphere_worklist.py` |
+| **ProtGPS** (Datar et al. 2025) | Compartment localisation prediction | `scripts/00_protein_set/run_protgps_inference.py` |
+| **ChEMBL** | Measured binding and functional activity | `ligand_matrix_step1_chembl_local.py`, `kdm1a_step5/6_*`, `kdm1a_gapfill_step1_*` |
+| **BindingDB** | Measured binding affinity | `ligand_matrix_step2_bindingdb_local.py`, `step2b`, `step2c` |
+| **RCSB PDB / PubChem** | Structures and compound records | `kdm1a_step3/4_*` |
+| **CheMeleon** | Pretrained message-passing weights | cached at `~/.chemprop/chemeleon_mp.pt` |
 
-The evidence filter's matching behaviour is described in
-`01-biogrid-extraction.md`.
+BindingDB's API failed intermittently on some targets; those were re-fetched
+by curl and imported from JSON, which is what `step2b` and `step2c` do.
 
-## Compartment localisation — ProtGPS
+## Contact address
 
-Datar et al. 2025. Sequence-based prediction across 12 subcellular
-compartments. 691 of 813 candidates matched. See `02-protgps-compartments.md`.
+The PDB and PubChem scripts put a contact address in the User-Agent, which
+those services request. Set it in your environment:
 
-Installed in its own environment via
-`scripts/00_protein_set/setup_protgps_env.sh`; not a dependency of
-`environment.yml`.
-
-Experimental localisation evidence was collected alongside the predictions:
-`KDM1A_experimental_localization_master.csv`,
-`KDM1A_experimental_localization_FULL813.csv`, with disagreements recorded in
-`KDM1A_localization_conflicts.csv` rather than resolved silently.
-
-## Ligand activity — ChEMBL
-
-Primary source of measured binding and functional activity.
-
-| Script | Role |
-|---|---|
-| `ligand_matrix_step1_chembl_local.py` | main activity pull |
-| `kdm1a_step5_chembl_functional_fetch_local.py` | functional assay data |
-| `kdm1a_step6_merge_chembl_functional_v4_local.py` | merge |
-| `kdm1a_gapfill_step1_fetch_local.py` | second pass for sparse targets |
-
-Accessed through `chembl-webresource-client`.
-
-## Ligand activity — BindingDB
-
-| Script | Role |
-|---|---|
-| `ligand_matrix_step2_bindingdb_local.py` | main pull |
-| `ligand_matrix_step2b_manual_bindingdb.py` | targets the API refused |
-| `ligand_matrix_step2b_retry_failed_via_curl_local.py` | curl retry |
-| `ligand_matrix_step2c_curl_json_import.py` | import the recovered JSON |
-
-**The API failed intermittently on some targets.** Those were re-fetched by
-hand with curl and imported from JSON, so a fresh pull may not return an
-identical set. The retry scripts exist because of this and are worth reading
-before repeating the pull.
-
-Both `step2b_manual` and `step2c` were Colab cells; their `!pip` magic lines
-have been commented out so the files parse as Python.
-
-## Structures and compounds — RCSB PDB and PubChem
-
-| Script | Role |
-|---|---|
-| `kdm1a_step3_pdb_pubchem_fetch_local.py` | fetch |
-| `kdm1a_step4_merge_pdb_pubchem_v3_local.py` | merge |
-
-Also the source for the FAD-pocket measurement in the companion repository,
-which uses PDB entries 5LHH, 2Z3Y, 2XAJ, 2HKO and 7E0G.
-
-## What the merge produced
-
-Verified against `multitask_build_summary.csv`:
-
-| | |
-|---|---|
-| Raw rows | 428,013 |
-| Unparseable SMILES dropped | 7 |
-| Molecules dropped, bad scaffold | 39 |
-| Binder/non-binder conflicts dropped | 0 |
-| Pairs kept | 427,952 (274,942 binder, 153,010 non-binder) |
-| Unique molecules | 293,346 |
-| UniProt targets | 1,721 |
-| Fill | 0.085% |
-
-Restricting the 1,721 targets to the 132 sphere proteins gives the training
-matrix: 29,512 × 132, with 28,572 ones and 10,797 zeros.
-
-## Pretrained weights — CheMeleon
-
-Pretrained message-passing weights for chemprop, cached at
-`~/.chemprop/chemeleon_mp.pt` and downloaded on first use. Not committed.
+```bash
+export CONTACT_EMAIL="your.email@institution.edu"
+```
 
 ## Versions
 
-`environment.yml` is pinned from the environment that produced these results —
-Sockeye `chemeleon_env`, captured 26 November 2026: chemprop 2.3.1, RDKit
-2026.3.4, torch 2.5.1, Lightning 2.6.5, numpy 2.4.6, pandas 3.0.5,
-scikit-learn 1.9.0, scipy 1.17.1.
-
-Record the access date on any future pull: ChEMBL and BindingDB grow over
-time, so a later pull will not reproduce this matrix exactly.
+Pinned in `environment.yml` from the environment that produced these results:
+chemprop 2.3.1, RDKit 2026.3.4, torch 2.5.1, Lightning 2.6.5, numpy 2.4.6,
+pandas 3.0.5, scikit-learn 1.9.0, scipy 1.17.1.

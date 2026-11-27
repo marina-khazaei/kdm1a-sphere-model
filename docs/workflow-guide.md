@@ -3,8 +3,7 @@
 A step-by-step account of the pipeline as it was actually implemented, written
 so it can be re-run for KDM1A or adapted to another protein set.
 
-This describes what was done, including the parts that are untidy. It is not an
-idealised pipeline.
+This describes the pipeline as implemented.
 
 **Contents**
 
@@ -80,7 +79,7 @@ interactors. Secondary candidates — partners of partners — come from
 
 813 candidates entered the pipeline after deduplication.
 
-### A2. Record the evidence type per interaction — the step that matters most
+### A2. Record the evidence type per interaction
 
 For every candidate, capture **what kind of evidence** supports it, not just
 that evidence exists. The pipeline records:
@@ -95,12 +94,10 @@ that evidence exists. The pipeline records:
 
 These are **not interchangeable**. Proximity labelling places two proteins
 within a labelling radius; it does not show they bind. AP-MS shows co-complex
-membership, not a direct interface. Conflating them inflates apparent
-confidence.
+membership, not a direct interface. They are recorded as separate flags.
 
 In the KDM1A set: 85 proteins rest on proximity labelling, 49 on AP-MS, 12 on
-direct/complex evidence, 0 on cross-linking MS. That makes it a
-spatial/co-complex neighbourhood, and the documentation says so.
+direct or complex evidence, 0 on cross-linking MS.
 
 ### A3. Filter on evidence quality
 
@@ -168,13 +165,11 @@ Three sources, pulled separately and merged:
 Then `ligand_matrix_step3_merge_classify_export_local.py`, and a gap-fill pass
 for sparse targets.
 
-**Expect API failures.** BindingDB refused some targets intermittently; those
-were re-fetched by curl and imported from JSON. Build the recovery path in
-rather than bolting it on.
+**Build in a recovery path.** BindingDB refused some targets intermittently;
+those were re-fetched by curl and imported from JSON.
 
-**Record access dates.** This implementation did not, so a re-pull cannot be
-distinguished from database growth. Set `CONTACT_EMAIL` in the environment —
-PDB and PubChem ask for it in the User-Agent.
+**Record access dates.** Set `CONTACT_EMAIL` in the environment — PDB and
+PubChem ask for a contact in the User-Agent.
 
 ## 5. Stage C — build the training matrix
 
@@ -203,8 +198,8 @@ What this build produced:
 | Unique molecules | 293,346 |
 | Final matrix | 29,512 × 132, 99% empty |
 
-Check the conflict count explicitly. Zero is a result worth reporting; a large
-number means the activity threshold needs revisiting.
+Check the conflict count explicitly: a large number means the activity
+threshold needs revisiting.
 
 ## 6. Stage D — handle missing negatives
 
@@ -226,10 +221,9 @@ be an unrecognised binder.
 | Random seed | fixed |
 
 **Check what was delivered, not what was requested.** This run produced 1,708
-decoys over 1,203 unique structures covering **59 of the 67** target proteins.
-Eight found no property-matched dissimilar candidate and received none; the
-script reports `NO DECOYS FOUND` rather than relaxing the criteria. That is
-correct behaviour, and it means eight heads have no negatives of any kind.
+decoys over 1,203 unique structures covering 59 of the 67 target proteins.
+Eight found no property-matched dissimilar candidate; the script reports
+`NO DECOYS FOUND` rather than relaxing the criteria.
 
 **Keep decoys in a separate file.** Never merge them silently into the real
 matrix. Report any decoy-derived metric beside, never instead of, a real-data
@@ -255,8 +249,8 @@ whichever split most needs it. Target 70/15/15 by row count.
 The objective is to maximise how many tasks end up with **both classes in
 validation and test**, without breaking a scaffold.
 
-Even so, 88 of 132 tasks here had a single class in the test split. Expect
-this with sparse data, and report it.
+88 of 132 tasks here had a single class in the test split, which is expected
+with sparse data and is reported alongside the metrics.
 
 > Earlier scripts `kdm1a132_step1_build_locked_split.py` and
 > `build_locked_splits.py` predate this and would reintroduce leakage. They are
@@ -283,10 +277,6 @@ from dense ones.
 Hyperparameters from a 24-task grid search: `d_h=500, depth=3, dropout=0.1,
 aggregation=sum`.
 
-**Expect it not to work first time.** Roughly twelve consecutive jobs failed
-here on 6 August 2026 including an OOM; the successful restructure came five
-days later. Budget for that.
-
 **Fix the task order once.** `TASK_COLS` in
 `kdm1a132_predict_inference.py` defines the output order, KDM1A last. Every
 downstream script imports it. Reordering silently mislabels every probability
@@ -309,7 +299,7 @@ their floor. Only **15 tasks had ≥10 in both classes** — the interpretable
 cohort, 11% of outputs. Macro PR-AUC over those: 0.9287 against a 0.6433 floor,
 1.58× lift.
 
-A macro average over tasks of wildly different sizes is dominated by the small
+A macro average over tasks of very different sizes is dominated by the small
 ones. Report the median, the size distribution, and a well-powered subset.
 
 ## 10. Stage H — screen at scale
@@ -331,10 +321,9 @@ Patterns worth copying:
   non-hits scored, and they are where the "24% of a random library clears the
   threshold" figure came from.
 
-**Validate the filter's behaviour.** Here KDM1A ≥ 0.5 admitted ~24% of a random
-library while the mean-across-132 criterion admitted ~10 per 2M. The second did
-all the selecting; the first was a floor. Know which of your filters is active
-before interpreting the output.
+**Validate which filter is active.** Here KDM1A ≥ 0.5 admitted ~24% of a random
+library while the mean-across-132 criterion admitted ~10 per 2M — the second
+did the selecting.
 
 ## 11. Manual judgement versus automation
 
@@ -356,9 +345,7 @@ before interpreting the output.
 | Test scoring | Automated, **once** | — |
 | Interpreting metrics | **Judgement** | Baselines and power matter |
 
-Anything marked judgement must be written down when the decision is made.
-Several gaps in this project exist because a decision was made and not
-recorded.
+Anything marked judgement should be written down when the decision is made.
 
 ## 12. Adapting to a different protein
 

@@ -1,75 +1,51 @@
-# Stage 2 — Compartment scoring with ProtGPS
+# Stage 2 — Compartment scoring
 
-BioGRID says which proteins interact with KDM1A. It does not say which of them
-share a *compartment* with it. That second question is what makes the sphere a
-protein set rather than an interaction list, and ProtGPS is what
-answers it.
+Scores each candidate protein for subcellular compartment localisation.
 
-Scripts: `scripts/00_protein_set/`
 Method: ProtGPS (Datar et al. 2025)
+Scripts: `scripts/00_protein_set/setup_protgps_env.sh`,
+`check_protgps_env.sh`, `build_813_sequences.py`,
+`run_protgps_inference.py`, `submit_protgps_inference.sh`
 
-## What ProtGPS does
+## Rule
 
-ProtGPS predicts, from sequence, how likely a protein is to localise to each of
-**12 subcellular compartments**, including the membraneless ones that matter
-here. Each protein gets a score per compartment rather than a single label, so
-proteins can be compared on compartment *profile* instead of a yes/no call.
+ProtGPS predicts, from sequence, a score for each of **12 compartments**:
+nuclear speckle, P-body, PML body, post-synaptic density, stress granule,
+chromosome, nucleolus, nuclear pore complex, Cajal body, RNA granule, cell
+junction, transcriptional.
 
-## How it was run
+Candidates are compared against the seed proteins' profiles **seed by seed**,
+using cosine, Pearson and Spearman similarity plus Euclidean distance. The
+seeds are not averaged into a single signature, because they span several
+compartments and an average would represent none of them.
 
-| Script | Role |
-|---|---|
-| `setup_protgps_env.sh` | builds the ProtGPS conda environment |
-| `check_protgps_env.sh` | verifies the environment before submitting |
-| `build_813_sequences.py` | assembles FASTA sequences for the 813 candidates |
-| `run_protgps_inference.py` | scoring |
-| `submit_protgps_inference.sh` | SLURM submission wrapper |
+Compartment scoring informs candidate ranking. It does not determine the
+final set — that is the ligand-availability rule in `00-protein-set.md`.
 
-ProtGPS is installed into its own environment, not the chemprop one — it is not
-a pip dependency of this project and cannot be added to `environment.yml`.
+## Run
 
-Run order: `setup_protgps_env.sh` → `check_protgps_env.sh` →
-`build_813_sequences.py` → `submit_protgps_inference.sh`.
+Order: `setup_protgps_env.sh` → `check_protgps_env.sh` →
+`build_813_sequences.py` → `submit_protgps_inference.sh`. GPU.
 
-**691 of the 813 candidates were matched and scored.** The remainder had no
-usable sequence or no resolvable identifier; `protgps_unmatched_proteins.csv`
-and `KDM1A_unmatched_resolved.csv` record them.
+ProtGPS installs into its own environment and is not a dependency of
+`environment.yml`.
 
-## From scores to a protein set
-
-The seed is KDM1A itself. Candidate proteins were compared against the seed's
-compartment profile, and that similarity — combined with the BioGRID evidence
-tiers from stage 1 — produced the ranking that the final selection drew from.
-
-One decision worth stating because the alternative is tempting: **the 12 seed
-proteins were scored individually, not merged into a single averaged
-signature.** Averaging first would have blurred genuinely different compartment
-profiles into one artificial mean that matches no real protein.
-`KDM1A_seed_signature_methodology_revision.md` records the change and why.
-
-Similarity was computed per-seed and then taken as a maximum across seeds, so
-a protein resembling any one seed strongly is not penalised for differing from
-the others. `KDM1A_proteins_ranked_by_MAX_individual_seed_similarity.csv` is
-the output.
+**691 of 813 candidates matched the ProtGPS proteome and were scored.**
 
 ## Outputs
 
 | File | Contents |
 |---|---|
-| `KDM1A_compartment_master_table.csv` | per-protein scores across all 12 compartments |
-| `KDM1A_compartment_scores_merged.csv` | scores merged with interaction evidence |
-| `KDM1A_seed_compartment_signature.csv` | the seed profile |
-| `KDM1A_proteins_ranked_by_compartment_similarity.csv` | ranking by profile similarity |
-| `KDM1A_compartment_enrichment_results.csv` | enrichment statistics |
-| `KDM1A_vs_12_compartments_uniqueness.csv` | how distinctive the KDM1A profile is |
-| `compartment_threshold_sensitivity.csv` | how the set changes with the threshold |
-| `protgps_predictions.png`, `protein_protgps_umap.png` | figures |
+| `KDM1A_compartment_master_table.csv` | 12 compartment scores per protein, plus interaction-evidence flags |
+| `KDM1A_seed_compartment_signature.csv` | seed profiles |
+| `KDM1A_proteins_ranked_by_MAX_individual_seed_similarity.csv` | ranking by best per-seed similarity |
+| `compartment_threshold_sensitivity.csv` | how the set changes with the cut-off |
 
-## Scope of the method
-
-ProtGPS predicts compartment propensity from sequence. Where experimental
-localisation data existed it was collected alongside — see
+Experimental localisation was collected alongside the predictions:
 `KDM1A_experimental_localization_master.csv`.
 
-Compartment scoring informed candidate ranking. The final protein set is
-determined by the ligand-availability rule in `00-protein-set.md`.
+## Validation
+
+`scripts/00_protein_set/validate_proximity_metric.py` scores known complex
+members against each other, as a check on whether the similarity metric
+recovers established associations.

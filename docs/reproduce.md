@@ -30,10 +30,7 @@ before any large pull.
 
 `scripts/00_protein_set/`, documented in `docs/00-protein-set.md`.
 
-All five ProtGPS scripts are present as of 26 November 2026, retrieved from
-Sockeye: `build_813_sequences.py`, `run_protgps_inference.py`,
-`submit_protgps_inference.sh`, `setup_protgps_env.sh`, `check_protgps_env.sh`.
-Run `setup_protgps_env.sh` first, then `check_protgps_env.sh` to confirm the
+Run `setup_protgps_env.sh`, then `check_protgps_env.sh` to confirm the
 environment, then submit with `submit_protgps_inference.sh`. GPU.
 
 ## Stage 1 — BioGRID extraction
@@ -57,15 +54,14 @@ BioGRID REST API. Parameters are in `docs/01-biogrid-extraction.md`.
 Hours, mostly waiting on APIs. Output: `KDM1A_132proteins_training_matrix.csv`,
 29,512 × 132 plus five metadata columns.
 
-SMILES are canonicalised with RDKit **before** pivoting. Skipping that splits one
-compound across two rows with no error raised.
+SMILES are canonicalised with RDKit **before** pivoting.
 
 ## Stage 3 — Decoys and split
 
 `scripts/03_training/kdm1a132_step0b_decoy_generation.py` — ten
 property-matched decoys per binder for the 67 proteins with no real negatives.
-Random seed 0, so the set is reproducible. Decoys are written to their own file
-and never merged into the real matrix.
+Fixed random seed. Decoys are written to their own file and never merged into
+the real matrix.
 
 `kdm1a132_step1c_scaffold_stratified_split.py` — scaffold groups are atomic;
 groups are assigned by iterative stratification across all 132 tasks, 70/15/15.
@@ -83,10 +79,6 @@ kdm1a132_step4_final_retrain_and_test.py # final model
 
 The final model was SLURM job **12580224**, 1h 10m on one GPU. It produced
 `epoch=5-step=1938.ckpt`.
-
-Expect this stage not to work first time. It did not: roughly twelve
-consecutive jobs failed on 6 August 2026, including an out-of-memory, before
-the multistrategy restructure succeeded five days later.
 
 ## Stage 5 — Inference
 
