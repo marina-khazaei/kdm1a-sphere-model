@@ -10,7 +10,7 @@ validating this work should read this before the README's numbers.
 ### The outside-sphere model has never been run on these hits
 
 The hypothesis is that compounds binding many proteins resident in the KDM1A
-compartment will partition into it. The measurement that would support this is
+protein set also bind proteins outside it. The measurement that would settle this is
 **binding inside the 132 relative to binding outside them** — a compound that
 binds everything partitions nowhere.
 

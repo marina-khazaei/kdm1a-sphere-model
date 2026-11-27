@@ -2,7 +2,7 @@
 
 BioGRID says which proteins interact with KDM1A. It does not say which of them
 share a *compartment* with it. That second question is what makes the sphere a
-condensate neighbourhood rather than an interaction list, and ProtGPS is what
+protein set rather than an interaction list, and ProtGPS is what
 answers it.
 
 Scripts: `scripts/00_protein_set/`

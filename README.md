@@ -1,7 +1,7 @@
 # kdm1a-sphere-model
 
 A multi-task graph neural network that scores a molecule against **132 proteins
-in the KDM1A/LSD1 condensate neighbourhood** at once. One molecule in, 132
+in the KDM1A-associated protein set** at once. One molecule in, 132
 binding probabilities out.
 
 Marina Khazaei · Kilgore Lab, UBC Faculty of Pharmaceutical Sciences
@@ -12,17 +12,27 @@ downstream work, see `kdm1a-condensate-project`.
 
 ---
 
-## Why 132 proteins
+## Scope
 
-KDM1A sits in a biomolecular condensate — a membraneless compartment that
-concentrates a particular set of proteins together. The working idea is that
-engaging that whole compartment may matter more than inhibiting KDM1A alone, so
-the useful question about a molecule is not "does it bind KDM1A" but "does it
-bind the neighbourhood". That needs one model covering all of it.
+The model predicts, for a given molecule, a binding probability against each of
+132 proteins selected for association with KDM1A. The protein set was derived
+from interaction evidence in BioGRID and related databases, filtered on method
+quality and literature support — see `docs/00-protein-set.md` for the
+derivation and `docs/protein-evidence-audit.md` for a per-protein evidence
+audit.
+
+The set comprises 50 Primary (direct KDM1A interactors), 81 Secondary (one hop
+out) and KDM1A itself. Evidence rests mainly on proximity labelling (85
+proteins) and AP-MS (49); 12 have direct or complex-level evidence. Median
+evidence depth is one distinct publication per protein, which is the set's main
+limitation.
+
+This repository covers building and evaluating the model. It does not make or
+test biological claims about why these proteins co-occur.
 
 ## Methodology
 
-**1 · Define the neighbourhood.** Pull KDM1A interactors from BioGRID, score
+**1 · Define the protein set.** Pull KDM1A interactors from BioGRID, score
 every candidate for compartment localisation with ProtGPS, filter on evidence
 quality. 813 candidates → 691 ProtGPS-matched → 120 high-confidence → **132
 final**, split into 51 Primary, 80 Secondary, and KDM1A itself as the seed.
@@ -161,6 +171,11 @@ source_from_drive/  original protein-set derivation files
 | [`docs/06-inference.md`](docs/06-inference.md) | Scoring new compounds in detail |
 | [`docs/data-sources.md`](docs/data-sources.md) | Databases, versions, access |
 | [`docs/reproduce.md`](docs/reproduce.md) | Step-by-step rebuild |
+| [`docs/protein-selection-assessment.md`](docs/protein-selection-assessment.md) | Why proximity scores do not invalidate the protein set |
+| [`docs/protein-evidence-audit.md`](docs/protein-evidence-audit.md) | Per-protein evidence, inconsistencies, disposition |
+| [`docs/protein-list-revision.md`](docs/protein-list-revision.md) | Original versus proposed list |
+| [`docs/model-revision-plan.md`](docs/model-revision-plan.md) | Implications and versioned retraining plan |
+| [`docs/workflow-guide.md`](docs/workflow-guide.md) | The implemented pipeline, end to end |
 | [`docs/script-index.md`](docs/script-index.md) | Every script, what it does, which are superseded |
 | [`docs/provenance.md`](docs/provenance.md) | Which SLURM job produced what |
 | [`docs/limitations.md`](docs/limitations.md) | Where the model is weak |
