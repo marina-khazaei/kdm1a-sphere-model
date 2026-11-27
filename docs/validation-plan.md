@@ -133,7 +133,7 @@ rather than replacing them.
 | TM-vec structural orthology | 5 scripts written, never run | GPU job; `tmvec_env` exists |
 | 132 per-protein hit columns | **Resolved 26 Nov 2026** | — |
 | 28 `manual_review_flag` entries | Unresolved | Reading the supporting publications — scientific judgement |
-| 120 → 132 rule | Not reconstructable from files | Your notes, if any exist |
+| Intermediate count after evidence filtering | Never recorded | Nothing — the final rule is verified |
 | PR-AUC prevalence baseline | **Resolved 26 Nov 2026** | — |
 | 44-vs-35 test-set discrepancy | **Resolved 26 Nov 2026** | — |
 | CNOT12 discrepancy | **Withdrawn — did not exist** | — |

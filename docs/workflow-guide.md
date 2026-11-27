@@ -112,7 +112,9 @@ Applied here, in order:
 3. Full-text screening of supporting literature
    (`08_fulltext_expression_filter.py`, `01b_pubmed_evidence_search.py`).
 
-This produced 120 high-confidence proteins from 813.
+This produced the high-confidence pool carried forward to ligand-data
+collection. Record the count at this step; it was not recorded here and
+cannot now be recovered.
 
 > **Gap in this implementation.** The final set is 132, not 120. The rule that
 > added twelve proteins was not recorded. Document your equivalent step as you
@@ -379,7 +381,8 @@ Sparser sets give more one-sided tasks and less evaluable model.
 **Record as you go:**
 
 - Database access dates — not recorded here, and it cannot be recovered.
-- Every judgement call, when made. The 120 → 132 rule is lost.
+- Every judgement call, when made. The intermediate stage counts here were
+  not recorded and could not be recovered.
 - Parameters actually used, not intended.
 - Delivered output alongside requested output (decoys: 59 of 67 proteins).
 

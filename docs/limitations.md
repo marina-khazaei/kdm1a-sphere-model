@@ -47,7 +47,8 @@ chance anywhere, but most of the 132 heads remain unvalidated.
 
 ## The protein set
 
-- The step from 120 high-confidence proteins to the final 132 is undocumented.
+- The intermediate count between evidence filtering and the final 132 was
+  never recorded. The final step itself is verified: ≥1 measured binder.
 - The BioGRID evidence filter has an unresolved case-sensitivity ambiguity; both
   readings are set out in `01-biogrid-extraction.md`. An `Experimental_System`
   value count would settle it.

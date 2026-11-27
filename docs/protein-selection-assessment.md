@@ -130,9 +130,9 @@ rather than computational:
 2. **Only 12 of 132 have direct/complex evidence.** 85 rest on proximity
    labelling and 49 on AP-MS — both of which indicate neighbourhood rather
    than binding. No protein has cross-linking MS evidence.
-3. **The 120 → 132 step is still undocumented.** Twelve proteins enter the
-   final set by an unrecorded rule. This is the single largest gap in the
-   derivation and is unrelated to the proximity question.
+3. **The intermediate count after evidence filtering was never recorded.**
+   The final selection rule is verified (≥1 measured binder, exact set
+   equality), so this is a bookkeeping gap rather than a methodological one.
 4. **Four proteins were never compartment-scored at all** — GCN1, RIGI, VARS1,
    and KDM1A itself are absent from the master table, so they bypassed Step 0.2
    entirely.
@@ -159,8 +159,8 @@ What to do instead:
 - **Reclassify CDKN1A** from Primary to Secondary, or document the direct
   evidence that justifies Primary. It is the only protein whose tier is not
   supported by its recorded evidence.
-- **Resolve the 120 → 132 step** before publication. This matters more than the
-  proximity question.
+- **The selection rule is resolved** (≥1 measured binder). Only the
+  intermediate stage count is missing, which is a bookkeeping gap.
 - **Report ProtGPS results as an exploratory annotation, not a filter.** If
   compartment similarity is cited anywhere, the positive-control failure above
   must be cited alongside it.
@@ -174,7 +174,7 @@ What to do instead:
 | Item | Decision needed |
 |---|---|
 | CDKN1A tier | Reclassify to Secondary, or supply the direct-interaction evidence |
-| 120 → 132 | Supply the rule, or we document it as unreconstructable |
+| Intermediate stage count | Not recoverable; the final rule is verified |
 | GCN1, RIGI, VARS1 | Confirm these were intentionally included without compartment scoring |
 | ProtGPS in the write-up | Confirm it is reported as exploratory, not as a selection filter |
 

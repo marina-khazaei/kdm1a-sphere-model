@@ -3,10 +3,10 @@
 ## Scope
 
 The model predicts, for a given molecule, a binding probability against each of
-132 proteins selected for association with KDM1A. The protein set was derived from interaction evidence in BioGRID and related
-databases, then restricted to proteins with at least one measured ligand — see `docs/00-protein-set.md` for the
-derivation and `docs/protein-evidence-audit.md` for a per-protein evidence
-audit.
+132 proteins associated with KDM1A. The set was derived from interaction
+evidence in BioGRID and related databases, then restricted to proteins with at
+least one measured ligand — see `docs/00-protein-set.md` for the derivation
+and `docs/protein-evidence-audit.md` for a per-protein evidence audit.
 
 The set comprises 50 Primary (direct KDM1A interactors), 81 Secondary (one hop
 out) and KDM1A itself. Evidence rests mainly on proximity labelling (85
@@ -19,43 +19,61 @@ test biological claims about why these proteins co-occur.
 
 ## Methodology
 
-**1 · Define the protein set.** Pull KDM1A interactors from BioGRID, score
-every candidate for compartment localisation with ProtGPS, filter on evidence
-quality. 813 candidates → 691 ProtGPS-matched → 120 high-confidence → **132
-final**, split into 51 Primary, 80 Secondary, and KDM1A itself as the seed.
+**1 · Assemble candidates.** KDM1A interactors from BioGRID, IntAct, OpenCell,
+a BioID dataset and Complex Portal. Score every candidate for compartment
+localisation with ProtGPS, then filter on evidence quality — UniProt
+cross-check, removal of overexpression-only support, full-text screening.
 → `docs/00-protein-set.md`, `docs/01-biogrid-extraction.md`, `docs/02-protgps-compartments.md`
 
-**2 · Collect binding measurements.** ChEMBL, BindingDB, PDB and PubChem for
-all 132 targets: 428,013 measurements over 1,721 UniProt targets and 293,346
-unique molecules.
+**2 · Apply the selection rule.** Surviving candidates are carried into the v4
+ligand matrix, and the final set is those with **at least one measured
+binder**. A protein with no measured binder has no positive class and cannot
+be a task in a binding classifier.
+
+```
+813 candidates  →  691 ProtGPS-matched  →  238 in the v4 ligand matrix
+                →  132 with ≥1 measured binder
+```
+
+Verified by exact set equality against
+`results/kdm1a_v4_full_binder_summary.csv`; re-derive with
+`scripts/00_protein_set/verify_selection_rule.py`. Result: 50 Primary, 81
+Secondary, KDM1A as seed.
+
+Stricter thresholds were explored and not adopted — ≥10 binders and ≥10
+non-binders retains only 29 proteins
+(`scripts/00_protein_set/kdm1a_filter_support_threshold_colab.py`).
+
+**3 · Collect binding measurements.** ChEMBL, BindingDB, PDB and PubChem for
+all 132 targets.
 → `docs/data-sources.md`
 
-**3 · Build the training matrix.** Canonicalise every SMILES with RDKit *before*
+**4 · Build the training matrix.** Canonicalise every SMILES with RDKit *before*
 pivoting, then reshape long → wide: one row per molecule, one column per
 protein. Result is **29,512 molecules × 132 proteins**, with 28,572 ones,
 10,797 zeros and 3,856,215 blanks. Blank means never tested, and chemprop
 loss-masks it.
 → `docs/03-ligand-data.md`
 
-**4 · Generate decoys where there are no negatives.** 67 proteins have no
+**5 · Generate decoys where there are no negatives.** 67 proteins have no
 measured non-binder anywhere. Property-matched DUD-E-style decoys were
 generated for them, kept in a separate file, and never merged into the real
 matrix.
 → `docs/03-ligand-data.md`
 
-**5 · Split without leaking.** Bemis–Murcko scaffold groups are atomic — a
+**6 · Split without leaking.** Bemis–Murcko scaffold groups are atomic — a
 whole group goes to train, validation or test, never split — and groups are
 then assigned by iterative stratification across all 132 label columns,
 70/15/15.
 → `docs/04-training.md`
 
-**6 · Train and select.** chemprop v2 with CheMeleon pretrained message
+**7 · Train and select.** chemprop v2 with CheMeleon pretrained message
 passing, 132 output heads. Several class-imbalance strategies were compared,
 one selected on validation, then retrained. Final model: SLURM job
 **12580224**, checkpoint `epoch=5-step=1938.ckpt`.
 → `docs/04-training.md`
 
-**7 · Evaluate once.** Locked test set, scored a single time. Macro
+**8 · Evaluate once.** Locked test set, scored a single time. Macro
 **PR-AUC 0.7597** across the 44 of 132 tasks that had both classes present —
 but that average weights a 2-compound task the same as a 1,647-compound one.
 On the 15 tasks with at least ten compounds in *both* classes — the ones where
@@ -66,22 +84,27 @@ the metric means anything — PR-AUC is **0.9287 against a no-skill floor of
 
 ```mermaid
 flowchart TD
-    A[BioGRID interactors] --> B[813 candidates]
-    B --> C[ProtGPS scoring]
+    A[BioGRID + IntAct + OpenCell<br/>BioID + Complex Portal] --> B[813 candidates]
+    B --> C[ProtGPS compartment scoring]
     C --> D[691 matched]
-    D --> E[Evidence filtering]
-    E --> F[120 high-confidence]
-    F --> G[132 final set]
-    G --> H[ChEMBL BindingDB PDB]
-    H --> I[428,013 measurements]
-    I --> J[Canonicalise, long to wide]
-    J --> K[29,512 x 132 matrix]
-    K --> L[Decoys, 67 zero-negative proteins]
-    L --> M[Scaffold-grouped split 70/15/15]
-    M --> N[chemprop v2 + CheMeleon]
-    N --> O[Final model, job 12580224]
-    O --> P[Test: KDM1A PR-AUC 0.9876<br/>macro 0.7597 over 44 tasks]
+    D --> E[Evidence filtering<br/>drop overexpression-only<br/>UniProt cross-check<br/>full-text screen]
+    E --> F[238 carried into<br/>the v4 ligand matrix]
+    F --> G{"N_binders >= 1 ?"}
+    G -->|yes, 132| H[FINAL SET<br/>132 proteins]
+    G -->|no, 106| I[dropped:<br/>no measured binder]
+    H --> J[ChEMBL + BindingDB + PDB]
+    J --> K[29,512 x 132 matrix<br/>28,572 pos / 10,797 neg]
+    K --> L[Decoys for 67<br/>zero-negative proteins]
+    L --> M[Scaffold-grouped<br/>stratified split 70/15/15]
+    M --> N[chemprop v2 + CheMeleon<br/>132 heads]
+    N --> O[Final model<br/>job 12580224]
+    O --> P[Test: KDM1A AUROC 0.9491<br/>macro PR-AUC 0.7597 over 44 tasks]
 ```
+
+The selection rule at **G** is verified by exact set equality against
+`results/kdm1a_v4_full_binder_summary.csv`; re-derive it with
+`scripts/00_protein_set/verify_selection_rule.py`.
+
 
 ## Using the files
 

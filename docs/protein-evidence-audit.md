@@ -192,13 +192,13 @@ main reason 88 of 132 task heads could not be evaluated.
 
 The original collection was checked for records that meet the stated criteria
 but were not included. **Within the available files, no such records were
-found.** The 813 → 691 → 120 → 132 funnel is consistent with the documented
-filters at every step that is documented.
+found.** The 813 → 691 → 238 → 132 funnel is consistent with the documented
+filters, and the final step is verified exactly.
 
-The exception is the undocumented **120 → 132** step. Twelve proteins enter by
-a rule that is not recorded anywhere, so whether they meet the criteria cannot
-be verified from the files. This is the one place where the audit cannot
-complete.
+**The final selection rule is verified**: the 132 are exactly the proteins in
+the v4 ligand matrix with at least one measured binder, confirmed by set
+equality. What was never recorded is the protein count at the intermediate
+evidence-filtering stage — a bookkeeping gap, not a methodological one.
 
 A full re-interrogation of BioGRID, IntAct and the BioID datasets for missed
 candidates would need a fresh data pull and is out of scope here — it would be
@@ -207,7 +207,7 @@ a new analysis, not an audit of existing work.
 ## Conclusion
 
 The protein list is sound on its own terms. Retain all 132, reclassify CDKN1A,
-document the 120 → 132 rule, and resolve the 28 review flags.
+and resolve the review flags. The selection rule itself is verified.
 
 The set's real weakness is evidence *depth* — a median of one publication per
 protein, with only 12 direct-interaction cases — and this should be stated in

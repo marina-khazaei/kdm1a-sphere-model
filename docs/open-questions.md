@@ -67,19 +67,28 @@ quarter of random chemistry and should be read as a floor, not a prediction.
 
 ## Gaps in the record
 
-### 120 → 132 proteins
+### Intermediate stage counts
 
-Twelve proteins appear between the high-confidence filtered set and the final
-sphere. The step that added them is not documented. This is the last
-undocumented link in Stage 0.
+**Resolved 27 November 2026.** The final step is verified: the 132 are exactly
+the proteins in the v4 ligand matrix with at least one measured binder
+(`kdm1a_v4_full_binder_summary.csv`, 238 proteins; set equality holds and all
+per-protein counts match).
+
+What remains unrecorded is the protein count at the intermediate
+evidence-filtering stage, between the 691 ProtGPS-matched candidates and the
+238 carried into ligand-data collection. That is a bookkeeping gap and does
+not affect the derivation.
 
 ### Decoy construction
 
-`kdm1a132_decoy_provenance.csv` and `kdm1a132_protein_tier.csv` exist, and tier
-values include `decoy_augmented`, but the construction method is not written
-down here. It matters: decoys that are not property-matched inflate any
-enrichment metric computed against them, so they cannot serve as a benchmark set
-until the method is known.
+**Resolved.** The method is DUD-E style property matching, documented in full
+in `03-ligand-data.md` from the script's own parameters: 10 decoys per binder
+requested, Tanimoto below 0.40, tolerances MW ±30, cLogP ±1.0, HBD ±1, HBA ±2,
+rotatable bonds ±2, aromatic rings ±1, fixed seed. Delivered: 1,708 decoys
+over 59 of the 67 target proteins; 8 received none.
+
+Because the decoys are property-matched, they can serve as a benchmark set
+provided results against them are reported separately from real-data results.
 
 ### Empty SMILES rows
 

@@ -128,7 +128,7 @@ Checks performed as a reviewer trying to break the conclusions.
 
 | Item | Why |
 |---|---|
-| Whether "120 high-confidence" was ever a distinct stage | No file holds 120 proteins. The funnel that reproduces exactly is 813 → 238 → 132 |
+| Whether "120 high-confidence" was ever a distinct stage | No file holds 120 proteins. The verified funnel is 813 → 691 → 238 → 132 |
 | Conservation list substitution (CNOT12 / TNKS1BP1) | Needs the conservation step re-run on the tier-file list |
 | 25 manual-review flags | Need the supporting publications read |
 | Database access dates | Never recorded; unrecoverable |

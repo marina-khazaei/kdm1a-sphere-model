@@ -79,7 +79,8 @@ precisely because the cut-off is not given by the method, and
 much the final 132 depends on that choice is an open question — see
 `open-questions.md`.
 
-**The 120 → 132 step is not documented.** Evidence filtering produced 120
-high-confidence proteins; the final set is 132. What added the other 12 is not
-recorded anywhere in the project. This is the largest single gap in the
-protein-set derivation.
+**The final step is a ligand-data filter, not a compartment one.** After
+evidence filtering, candidates were carried into the v4 ligand matrix and the
+final set is those with at least one measured binder — verified by exact set
+equality. The protein count at the intermediate evidence-filtering stage was
+not recorded.

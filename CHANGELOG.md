@@ -187,7 +187,8 @@
   does not exist.
 
 ### Open — requires your decision
-- The 120 → 132 rule: supply it, or it is documented as unreconstructable.
+- The protein count at the evidence-filtering stage was never recorded. The
+  selection rule itself is now verified.
 - The 28 `manual_review_flag` entries: all 28 carry method-level evidence and
   are retained. What is outstanding is assigning each a final evidence
   category in place of `Unresolved`, which requires reading the supporting

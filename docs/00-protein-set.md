@@ -92,7 +92,9 @@ not just its existence:
 - full-text screening of the supporting literature
   (`08_fulltext_expression_filter.py`, `01b_pubmed_evidence_search.py`)
 
-This produced **120 high-confidence proteins**.
+This produced the high-confidence candidate pool that was carried into
+ligand-data collection. **The count at this intermediate stage is not
+recorded in any surviving file.**
 
 ---
 
@@ -249,7 +251,7 @@ results and the model.
 
 ## What is still missing from this document
 
-- the exact rule that took 120 → 132
+- the protein count at the evidence-filtering stage (the final rule is verified: ≥1 measured binder)
 - the similarity cutoff used in Step 0.3, and whether it was applied per-seed or
   as an any-seed rule
 - the four clusters mentioned in earlier notes: how they were formed and whether

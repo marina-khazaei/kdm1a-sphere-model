@@ -97,7 +97,7 @@ evidence-backed proteins, and the third was a correction that over-corrected.
 | Boltz-2 results | Pipeline blocked; no results exist |
 | TM-vec results | Never run |
 | The 88 unscoreable task heads | No test data with both classes; needs cross-validated retraining |
-| The 120 → 132 rule | Nine candidate rules tested, none reproduces it |
+| The intermediate count after evidence filtering | Never recorded; the final rule is verified |
 | 25 of 29 manual-review flags | Need the supporting publications read — scientific judgement |
 | Database access dates | Never recorded; unrecoverable |
 
