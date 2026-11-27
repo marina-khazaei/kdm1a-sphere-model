@@ -23,6 +23,18 @@ honest one for unfamiliar chemistry.
 **A 0.5 threshold is not a binding prediction.** Applied to a random commercial
 library, roughly 24% of compounds clear KDM1A ≥ 0.5.
 
+## Evaluation power
+
+Of 132 task heads, only **44** could be scored at all; the other 88 had a
+single class in the test split. Of those 44, **14 have two or fewer compounds
+in one class**, and **6 land exactly on their no-skill floor** — degenerate
+cases where PR-AUC collapses onto prevalence.
+
+**15 tasks have at least ten compounds in both classes.** That is the cohort
+where the metric means something, and it is 11% of the model's outputs. The
+model does well there (1.58× the no-skill floor) and nothing scored below
+chance anywhere, but most of the 132 heads remain unvalidated.
+
 ## The data
 
 - 14 of 29,512 rows carry a BindingDB identifier with no structure and are

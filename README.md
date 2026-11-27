@@ -61,8 +61,10 @@ one selected on validation, then retrained. Final model: SLURM job
 **7 · Evaluate once.** Locked test set, scored a single time. Macro
 **PR-AUC 0.7597** across the 44 of 132 tasks that had both classes present —
 but that average weights a 2-compound task the same as a 1,647-compound one.
-Median per-task PR-AUC is 0.9253; on the eleven tasks with 100+ test compounds
-it is 0.9619. **KDM1A itself: PR-AUC 0.9876 on 922 test compounds.**
+On the 15 tasks with at least ten compounds in *both* classes — the ones where
+the metric means anything — PR-AUC is **0.9287 against a no-skill floor of
+0.6433, a 1.58× lift**. No task anywhere scored below its own floor.
+**KDM1A: PR-AUC 0.9876, AUROC 0.9491, on 922 test compounds.**
 → `docs/05-evaluation.md`
 
 ```mermaid

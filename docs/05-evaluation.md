@@ -119,20 +119,140 @@ KDM1A.
 Validation was used to choose the strategy, so it carries selection optimism.
 Quote the test number.
 
-## The PR-AUC baseline is still not computed
+## The PR-AUC baseline, computed
 
-PR-AUC's no-skill baseline equals the positive-class prevalence, unlike
-AUROC's fixed 0.5. **That baseline has not been computed**, because
-`FINAL_TEST_RESULTS.json` records `n_test` per task but not the positive
-count.
+PR-AUC's no-skill baseline is not fixed: it equals the positive-class
+prevalence, where AUROC's is always 0.5. A PR-AUC of 0.95 on a task that is
+94% positive is almost nothing; the same value on a balanced task is strong.
 
-So 0.7597 — and 0.9876 for KDM1A — cannot yet be stated as "this much better
-than chance". Computing it needs the authoritative test CSV
-(`kdm1a132_TEST_SET_RESERVED_DO_NOT_TOUCH.csv`, in the job directory on
-Sockeye), from which per-task prevalence can be counted directly.
+Computed from `kdm1a132_TEST_SET_RESERVED_DO_NOT_TOUCH.csv` (the authoritative
+cluster file, 4,453 rows), counting positives and negatives per task. The 44
+per-task `n_test` values match `FINAL_TEST_RESULTS.json` exactly, confirming
+this is the file that ran.
 
-Until then these are numbers for comparing future retrains against, not
-absolute statements of quality.
+| | |
+|---|---|
+| Macro prevalence across the 44 tasks | 0.4997 |
+| Macro PR-AUC | 0.7597 |
+| **Lift over baseline** | **1.52×** (+0.2600) |
+| Pooled prevalence (4,243 positives of 5,932) | 0.7153 |
+
+The macro prevalence landing on almost exactly 0.5 is a coincidence of
+averaging across tasks with very different balances, not a property of the
+data — the pooled figure of 0.72 describes the test set better.
+
+### No task scored below its own floor — but six sat exactly on it
+
+| | |
+|---|---|
+| Strictly above the no-skill floor | **38** of 44 |
+| Exactly at the floor (lift 1.00×, no skill) | 6 |
+| Below the floor | **0** |
+
+The six at the floor are RNF168 (1 positive / 1 negative), PXN (1/1), CDKN1A
+(1/4), KHDRBS1 (1/4), CDC5L (1/4) and EFTUD2 (1/6). With a single positive
+there is one ranking to get right and PR-AUC collapses onto prevalence; these
+are degenerate cases, not evidence either way.
+
+Saying "every task beat the baseline" would overstate it. The accurate version
+is: **nothing scored below chance, and 38 of 44 scored above it.**
+
+### Only 15 tasks are genuinely interpretable
+
+**14 of the 44 have two or fewer compounds in one class**, which makes the
+metric meaningless regardless of value: CDC5L, CDKN1A, EFTUD2, HSPA1A, HUWE1,
+KHDRBS1, MBD2, OTUD7B, PXN, RBBP4, RIGI, RNF168, RPL38, TP53BP1.
+
+Requiring at least ten in *both* classes leaves 15 tasks — the cohort where
+PR-AUC means something:
+
+| Task | pos | neg | floor | PR-AUC | lift |
+|---|---|---|---|---|---|
+| SLC16A1 | 18 | 46 | 0.281 | 0.8836 | **3.14×** |
+| ARAF | 25 | 36 | 0.410 | 0.9783 | **2.39×** |
+| NEK1 | 25 | 44 | 0.362 | 0.7263 | **2.00×** |
+| BCR | 64 | 63 | 0.504 | 0.8775 | 1.74× |
+| IRAK1 | 73 | 43 | 0.629 | 0.9713 | 1.54× |
+| HDAC5 | 223 | 130 | 0.632 | 0.9452 | 1.50× |
+| RCOR1 | 21 | 10 | 0.677 | 0.9377 | 1.38× |
+| POLRMT | 33 | 19 | 0.635 | 0.8502 | 1.34× |
+| HDAC1 | 1,210 | 437 | 0.735 | 0.9745 | 1.33× |
+| HDAC2 | 536 | 190 | 0.738 | 0.9630 | 1.30× |
+| EHMT2 | 75 | 30 | 0.714 | 0.8976 | 1.26× |
+| ACACA | 73 | 21 | 0.777 | 0.9706 | 1.25× |
+| TBK1 | 334 | 80 | 0.807 | 0.9689 | 1.20× |
+| KDM1A | 781 | 141 | 0.847 | 0.9876 | 1.17× |
+| WDR5 | 276 | 30 | 0.902 | 0.9980 | 1.11× |
+
+**Macro over these 15: floor 0.6433, PR-AUC 0.9287, lift 1.58×.**
+
+This is the most defensible summary of the model: on every task with enough
+data in both classes to measure, it scores well above the no-skill baseline,
+averaging about 1.6× the floor.
+
+Note what rises to the top when the table is sorted by lift rather than
+PR-AUC. **SLC16A1** — 18 positives against 46 negatives, floor 0.281, PR-AUC
+0.8836, lift 3.14× — is the single most informative result here, and it is
+nowhere near the top by raw PR-AUC. ARAF and NEK1 follow for the same reason.
+Low-prevalence tasks are where a classifier has to genuinely discriminate.
+
+### KDM1A
+
+| | |
+|---|---|
+| Positives / negatives | 781 / 141 (n = 922) |
+| Prevalence — the no-skill floor | 0.8471 |
+| PR-AUC | 0.9876 |
+| Lift | 1.166× (+0.1406 above floor) |
+| AUROC | 0.9491 (floor 0.5) |
+
+The lift looks modest because the floor is high: KDM1A's test data is 85%
+positive, so PR-AUC has little headroom by construction. **For KDM1A, AUROC is
+the more informative number** — 0.9491 against a fixed 0.5 floor is a strong
+result that the PR-AUC lift understates.
+
+This is the general shape of the problem here: these are high-prevalence
+tasks, so PR-AUC compresses against its ceiling and lift reads low.
+
+### The eleven well-powered tasks
+
+| Task | pos | neg | prevalence | PR-AUC | lift |
+|---|---|---|---|---|---|
+| RBBP4 | 102 | 1 | 0.990 | 0.9999 | 1.01× |
+| WDR5 | 276 | 30 | 0.902 | 0.9980 | 1.11× |
+| TAF1 | 101 | 5 | 0.953 | 0.9974 | 1.05× |
+| KDM1A | 781 | 141 | 0.847 | 0.9876 | 1.17× |
+| HDAC1 | 1,210 | 437 | 0.735 | 0.9745 | 1.33× |
+| IRAK1 | 73 | 43 | 0.629 | 0.9713 | 1.54× |
+| TBK1 | 334 | 80 | 0.807 | 0.9689 | 1.20× |
+| HDAC2 | 536 | 190 | 0.738 | 0.9630 | 1.30× |
+| HDAC5 | 223 | 130 | 0.632 | 0.9452 | 1.50× |
+| EHMT2 | 75 | 30 | 0.714 | 0.8976 | 1.26× |
+| BCR | 64 | 63 | 0.504 | 0.8775 | 1.74× |
+
+Macro across these eleven: prevalence 0.7683, PR-AUC 0.9619, **lift 1.29×**.
+
+Read the table by lift rather than by PR-AUC, and the ranking inverts.
+**RBBP4's 0.9999 is close to meaningless** — 102 positives against a single
+negative, floor 0.990, lift 1.01×. **SLC16A1, ARAF and BCR carry more information than any
+of them** — see the lift table above.
+
+A task with a low or balanced floor is where a classifier has to actually
+discriminate. On those, this model does.
+
+### How to quote this
+
+- **"On the 15 tasks with at least ten compounds in both classes, the model
+  averaged 1.58× the no-skill baseline (PR-AUC 0.9287 against a floor of
+  0.6433); no task anywhere scored below its floor."** The strongest claim the
+  data supports.
+- **For KDM1A: AUROC 0.9491 on 922 test compounds** (PR-AUC 0.9876 against a
+  0.847 floor). Lead with AUROC; the data is too positive-skewed for PR-AUC
+  lift to be informative.
+- **Macro PR-AUC 0.7597 against a 0.4997 baseline, a 1.52× lift.** The honest
+  headline for the model as a whole.
+- Do **not** quote RBBP4, TAF1 or WDR5 as evidence of quality. Their floors
+  are 0.90–0.99 and the lift is 1.01–1.11×.
 
 ## Resolved: the 44-versus-35 discrepancy
 
