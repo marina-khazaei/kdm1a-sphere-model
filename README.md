@@ -58,9 +58,11 @@ one selected on validation, then retrained. Final model: SLURM job
 **12580224**, checkpoint `epoch=5-step=1938.ckpt`.
 → `docs/04-training.md`
 
-**7 · Evaluate once.** Locked test set, scored a single time:
-**PR-AUC 0.7597**, AUROC 0.7265, MCC 0.4230, F1 0.6213, across the 44 of 132
-tasks that had both classes present.
+**7 · Evaluate once.** Locked test set, scored a single time. Macro
+**PR-AUC 0.7597** across the 44 of 132 tasks that had both classes present —
+but that average weights a 2-compound task the same as a 1,647-compound one.
+Median per-task PR-AUC is 0.9253; on the eleven tasks with 100+ test compounds
+it is 0.9619. **KDM1A itself: PR-AUC 0.9876 on 922 test compounds.**
 → `docs/05-evaluation.md`
 
 ```mermaid
@@ -79,7 +81,7 @@ flowchart TD
     L --> M[Scaffold-grouped split 70/15/15]
     M --> N[chemprop v2 + CheMeleon]
     N --> O[Final model, job 12580224]
-    O --> P[Test PR-AUC 0.7597]
+    O --> P[Test: KDM1A PR-AUC 0.9876<br/>macro 0.7597 over 44 tasks]
 ```
 
 ## Using the files
@@ -166,8 +168,9 @@ source_from_drive/  original protein-set derivation files
 
 67 of 132 proteins have no real negatives, so their heads learn from decoys and
 cannot be validated against measurements. The label matrix is 99% empty. Only
-44 of 132 tasks were scoreable on the test set. Full detail in
-`docs/limitations.md`.
+44 of 132 tasks were scoreable on the test set, so **the model is unvalidated
+on most of its outputs** — a high probability from one of the other 88 heads
+has no measured accuracy behind it. Full detail in `docs/limitations.md`.
 
 ## Contact
 

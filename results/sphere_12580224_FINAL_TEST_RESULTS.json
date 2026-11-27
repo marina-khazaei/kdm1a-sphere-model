@@ -1,0 +1,716 @@
+{
+  "strategy": "8_ensemble_baseline",
+  "macro_test_pr_auc": 0.75974824926109,
+  "macro_test_auroc": 0.7264861510606054,
+  "macro_test_mcc": 0.42300083490072393,
+  "macro_test_f1": 0.6212824136740552,
+  "n_tasks_scored": 44,
+  "n_tasks_skipped": 88,
+  "per_task": {
+    "RNF113A": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "ZNF217": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "SMARCA5": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "PPM1D": {
+      "pr_auc": 1.0,
+      "auroc": 1.0,
+      "mcc": 0.8242830270670393,
+      "f1": 0.975,
+      "threshold_used": 0.983321487903595,
+      "n_test": 46
+    },
+    "SAP18": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "RIGI": {
+      "pr_auc": 0.3333333333333333,
+      "auroc": 0.33333333333333337,
+      "mcc": -0.3333333333333333,
+      "f1": 0.0,
+      "threshold_used": 0.9999974966049194,
+      "n_test": 4
+    },
+    "HSPA1A": {
+      "pr_auc": 1.0,
+      "auroc": 1.0,
+      "mcc": 0.0,
+      "f1": 0.0,
+      "threshold_used": 0.9498758316040039,
+      "n_test": 17
+    },
+    "MBD3": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "HNRNPC": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "VARS1": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "CDKN1A": {
+      "pr_auc": 0.2,
+      "auroc": 0.0,
+      "mcc": 0.0,
+      "f1": 0.0,
+      "threshold_used": 0.798667311668396,
+      "n_test": 5
+    },
+    "DNAJA1": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "TAF6": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "KIF5B": {
+      "pr_auc": 0.982142857142857,
+      "auroc": 0.9642857142857143,
+      "mcc": 0.6071428571428571,
+      "f1": 0.8571428571428571,
+      "threshold_used": 0.6774243116378784,
+      "n_test": 11
+    },
+    "COPS2": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "SMARCA2": {
+      "pr_auc": 0.9569208304136522,
+      "auroc": 0.8681318681318682,
+      "mcc": 0.6076759133770131,
+      "f1": 0.9259259259259259,
+      "threshold_used": 0.5263989567756653,
+      "n_test": 33
+    },
+    "WDR5": {
+      "pr_auc": 0.9980122441634147,
+      "auroc": 0.9818840579710145,
+      "mcc": 0.7115814275396202,
+      "f1": 0.975177304964539,
+      "threshold_used": 0.28445788783643716,
+      "n_test": 306
+    },
+    "KHDRBS1": {
+      "pr_auc": 0.2,
+      "auroc": 0.0,
+      "mcc": 0.0,
+      "f1": 0.0,
+      "threshold_used": 0.5,
+      "n_test": 5
+    },
+    "GTF2I": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "RAN": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "SMARCB1": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "RBBP4": {
+      "pr_auc": 0.9999048162954501,
+      "auroc": 0.9901960784313726,
+      "mcc": 0.0,
+      "f1": 0.9951219512195122,
+      "threshold_used": 0.9552148580551147,
+      "n_test": 103
+    },
+    "SF3A3": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "TP53BP1": {
+      "pr_auc": 0.2,
+      "auroc": 0.8,
+      "mcc": 0.0,
+      "f1": 0.0,
+      "threshold_used": 0.5,
+      "n_test": 21
+    },
+    "MTA1": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "TRIM25": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "EFTUD2": {
+      "pr_auc": 0.14285714285714285,
+      "auroc": 0.0,
+      "mcc": -0.16666666666666666,
+      "f1": 0.0,
+      "threshold_used": 0.019188446924090385,
+      "n_test": 7
+    },
+    "CHD4": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "UBE3C": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "RBBP5": {
+      "pr_auc": 0.9129251700680272,
+      "auroc": 0.8214285714285714,
+      "mcc": 0.6071428571428571,
+      "f1": 0.8571428571428571,
+      "threshold_used": 0.6179306507110596,
+      "n_test": 11
+    },
+    "PPP6R3": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "RBBP7": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "OTUD7B": {
+      "pr_auc": 0.9907216297825174,
+      "auroc": 0.8333333333333334,
+      "mcc": -0.08084520834544433,
+      "f1": 0.9142857142857143,
+      "threshold_used": 0.9910598993301392,
+      "n_test": 19
+    },
+    "RNF135": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "RNF168": {
+      "pr_auc": 0.5,
+      "auroc": 0.0,
+      "mcc": 0.0,
+      "f1": 0.0,
+      "threshold_used": 0.5,
+      "n_test": 2
+    },
+    "HDAC1": {
+      "pr_auc": 0.9744839489211257,
+      "auroc": 0.9467717533142954,
+      "mcc": 0.7315915913855189,
+      "f1": 0.9338118022328549,
+      "threshold_used": 0.35439539404969733,
+      "n_test": 1647
+    },
+    "SMARCC2": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "SYMPK": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "SMARCC1": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "EHMT2": {
+      "pr_auc": 0.8975771765402007,
+      "auroc": 0.8502222222222222,
+      "mcc": 0.6628624011092229,
+      "f1": 0.9090909090909091,
+      "threshold_used": 0.37997373938560486,
+      "n_test": 105
+    },
+    "SIN3A": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "CDC5L": {
+      "pr_auc": 0.2,
+      "auroc": 0.0,
+      "mcc": 0.0,
+      "f1": 0.0,
+      "threshold_used": 0.4498072564601898,
+      "n_test": 5
+    },
+    "RIOK1": {
+      "pr_auc": 0.7916666666666666,
+      "auroc": 0.8148148148148148,
+      "mcc": 0.7745966692414834,
+      "f1": 0.8,
+      "threshold_used": 0.37625107169151306,
+      "n_test": 12
+    },
+    "TRIM4": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "EHMT1": {
+      "pr_auc": 0.8841506977369331,
+      "auroc": 0.7738095238095237,
+      "mcc": 0.5352643613280604,
+      "f1": 0.8888888888888888,
+      "threshold_used": 0.32455554604530334,
+      "n_test": 29
+    },
+    "HDAC2": {
+      "pr_auc": 0.9630310892855909,
+      "auroc": 0.9295758051846033,
+      "mcc": 0.6669487958227301,
+      "f1": 0.9201793721973094,
+      "threshold_used": 0.358262403975779,
+      "n_test": 726
+    },
+    "RCOR3": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "EML4": {
+      "pr_auc": 1.0,
+      "auroc": 1.0,
+      "mcc": 0.882885711452609,
+      "f1": 0.8888888888888888,
+      "threshold_used": 0.1089741438627243,
+      "n_test": 86
+    },
+    "MBD2": {
+      "pr_auc": 0.3333333333333333,
+      "auroc": 0.5,
+      "mcc": 0.0,
+      "f1": 0.0,
+      "threshold_used": 0.1815595179796219,
+      "n_test": 5
+    },
+    "COPS3": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "POLRMT": {
+      "pr_auc": 0.85021786033239,
+      "auroc": 0.8054226475279107,
+      "mcc": 0.602930420363134,
+      "f1": 0.868421052631579,
+      "threshold_used": 0.3315030038356781,
+      "n_test": 52
+    },
+    "RCOR1": {
+      "pr_auc": 0.9377382435196409,
+      "auroc": 0.9,
+      "mcc": 0.532309762594754,
+      "f1": 0.8205128205128205,
+      "threshold_used": 0.9843799471855164,
+      "n_test": 31
+    },
+    "DVL2": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "SEC16A": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "KMT2D": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "OGT": {
+      "pr_auc": 1.0,
+      "auroc": 1.0,
+      "mcc": 1.0,
+      "f1": 1.0,
+      "threshold_used": 0.998675525188446,
+      "n_test": 13
+    },
+    "TXNL1": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "RNF40": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "SIN3B": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "VPS4B": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "FLNB": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "MYCBP2": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "UBR5": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "HSPA1B": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "ARAF": {
+      "pr_auc": 0.97834005414875,
+      "auroc": 0.9844444444444445,
+      "mcc": 0.8644444444444445,
+      "f1": 0.92,
+      "threshold_used": 0.7619451284408569,
+      "n_test": 61
+    },
+    "TAF1": {
+      "pr_auc": 0.9973640533038599,
+      "auroc": 0.9485148514851485,
+      "mcc": 0.5801980198019802,
+      "f1": 0.9801980198019802,
+      "threshold_used": 0.235151007771492,
+      "n_test": 106
+    },
+    "BCR": {
+      "pr_auc": 0.877527759178564,
+      "auroc": 0.8271329365079365,
+      "mcc": 0.5755772258286689,
+      "f1": 0.784,
+      "threshold_used": 0.5888227224349976,
+      "n_test": 127
+    },
+    "ABCD3": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "EPS15": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "CRKL": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "CRK": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "UTRN": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "PXN": {
+      "pr_auc": 0.5,
+      "auroc": 0.0,
+      "mcc": 0.0,
+      "f1": 0.0,
+      "threshold_used": 0.38984256982803345,
+      "n_test": 2
+    },
+    "LMAN1": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "LRBA": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "RANBP2": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "IRAK1": {
+      "pr_auc": 0.9713018803577582,
+      "auroc": 0.941382605925454,
+      "mcc": 0.7020005423771112,
+      "f1": 0.8918918918918919,
+      "threshold_used": 0.45913511514663696,
+      "n_test": 116
+    },
+    "CCT8": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "SLC16A1": {
+      "pr_auc": 0.8835733253062225,
+      "auroc": 0.8961352657004831,
+      "mcc": 0.7679476477883045,
+      "f1": 0.8,
+      "threshold_used": 0.9683257937431335,
+      "n_test": 64
+    },
+    "AHNAK": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "GOLGA3": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "ACACA": {
+      "pr_auc": 0.9705709474818924,
+      "auroc": 0.9001956947162426,
+      "mcc": 0.6572540326918601,
+      "f1": 0.9251700680272109,
+      "threshold_used": 0.40520405769348145,
+      "n_test": 94
+    },
+    "CAMK2G": {
+      "pr_auc": 0.847069597069597,
+      "auroc": 0.8870431893687708,
+      "mcc": 0.49053693352427613,
+      "f1": 0.5454545454545454,
+      "threshold_used": 0.25910085439682007,
+      "n_test": 50
+    },
+    "TP53BP2": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "DCTN1": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "RPL38": {
+      "pr_auc": 0.20833333333333331,
+      "auroc": 0.3888888888888889,
+      "mcc": -0.28867513459481287,
+      "f1": 0.0,
+      "threshold_used": 0.18278759717941284,
+      "n_test": 11
+    },
+    "RABEP1": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "NEDD8": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "DENND4C": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "UBR4": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "GIGYF2": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "HUWE1": {
+      "pr_auc": 1.0,
+      "auroc": 1.0,
+      "mcc": 0.4,
+      "f1": 0.5714285714285714,
+      "threshold_used": 0.041765905916690826,
+      "n_test": 7
+    },
+    "ZBTB33": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "GCC2": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "NELFCD": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "XRN1": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "EHBP1": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "TET1": {
+      "pr_auc": 0.3416666666666667,
+      "auroc": 0.38888888888888884,
+      "mcc": 0.15811388300841897,
+      "f1": 0.5,
+      "threshold_used": 0.8158122897148132,
+      "n_test": 9
+    },
+    "KDM2B": {
+      "pr_auc": 0.9896178651748473,
+      "auroc": 0.7536231884057971,
+      "mcc": 0.5711752224595996,
+      "f1": 0.989247311827957,
+      "threshold_used": 0.8711715936660767,
+      "n_test": 95
+    },
+    "TBC1D15": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "NEK9": {
+      "pr_auc": 0.41321044546850993,
+      "auroc": 0.6491228070175439,
+      "mcc": 0.15958349864271443,
+      "f1": 0.17647058823529413,
+      "threshold_used": 0.0019578109495341778,
+      "n_test": 41
+    },
+    "RB1CC1": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "RAPGEF6": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "GEMIN5": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "GCN1": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "RAD50": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "MED12": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "EXOC4": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "L3MBTL3": {
+      "pr_auc": 0.9626543209876544,
+      "auroc": 0.9583333333333334,
+      "mcc": 0.6527777777777778,
+      "f1": 0.8235294117647058,
+      "threshold_used": 0.9948442578315735,
+      "n_test": 17
+    },
+    "NEK1": {
+      "pr_auc": 0.7263056684656588,
+      "auroc": 0.6322727272727273,
+      "mcc": 0.6693280212272604,
+      "f1": 0.717948717948718,
+      "threshold_used": 0.35335758328437805,
+      "n_test": 69
+    },
+    "PHF12": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "MCCC1": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "TNKS1BP1": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "PSMD1": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "WDR26": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "RPAP3": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "CHD8": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "BIRC6": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "EIF4ENIF1": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "COPG2": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "NXF1": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "TBK1": {
+      "pr_auc": 0.968888227800292,
+      "auroc": 0.8931137724550897,
+      "mcc": 0.6058455055210549,
+      "f1": 0.9157733537519143,
+      "threshold_used": 0.7367096770947902,
+      "n_test": 414
+    },
+    "CDC23": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "ZMIZ1": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "KMT2B": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "PPP6R1": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "EPB41L3": {
+      "pr_auc": 0.6106242496998799,
+      "auroc": 0.9199134199134199,
+      "mcc": 0.401309441942406,
+      "f1": 0.4,
+      "threshold_used": 0.3677549958229065,
+      "n_test": 73
+    },
+    "HDAC5": {
+      "pr_auc": 0.9452197107717917,
+      "auroc": 0.9340462228354606,
+      "mcc": 0.7224473091470117,
+      "f1": 0.9028077753779697,
+      "threshold_used": 0.3999066538547152,
+      "n_test": 353
+    },
+    "CD2AP": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "SEC23IP": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "IKBKG": {
+      "skipped": true,
+      "reason": "single class in test split"
+    },
+    "KDM1A": {
+      "pr_auc": 0.9876378218803987,
+      "auroc": 0.949128685718437,
+      "mcc": 0.7558017768223236,
+      "f1": 0.9629156010230179,
+      "threshold_used": 0.4008668217826728,
+      "n_test": 922
+    }
+  },
+  "note": "THIS IS THE ONLY TEST-SET EVALUATION IN THE WHOLE PROJECT. Report macro_test_pr_auc as the headline number."
+}
