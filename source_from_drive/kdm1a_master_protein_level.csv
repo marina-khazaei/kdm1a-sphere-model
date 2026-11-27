@@ -1,0 +1,42 @@
+Protein name,Species,Uniprot ID,Uniprot localization,P-body,Chromosome,PML body,Stress granule,Nucleolus,Nuclear speckle,Transcriptional,Cell junction,Nuclear pore complex,Cajal body,RNA granule,Postsynaptic density,Database Source,Type of evidence/experiment,Direct interactor with KDM1A
+AR,Homo sapiens,P10275,pending_script_07_08,0.004,0.001,0.001,0.001,0.137,0.0,0.0,0.0,0.0,0.0,0.0,0.0,BioGRID,Affinity Capture-MS,unresolved
+CBX1,Homo sapiens,P83916,pending_script_07_08,0.0,0.0,0.0,0.985,0.0,0.0,0.0,0.881,0.0,0.0,0.0,0.0,OpenCell,Endogenous-locus CRISPR tagging with IP-MS,false
+CSNK2B,Homo sapiens,P67870,pending_script_07_08,0.0,0.001,0.0,0.001,0.0,0.0,0.0,0.029,0.837,0.013,0.0,0.0,OpenCell,Endogenous-locus CRISPR tagging with IP-MS,false
+CTBP1,Homo sapiens,Q13363,pending_script_07_08,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.95,BioGRID; OpenCell,Affinity Capture-MS; Endogenous-locus CRISPR tagging with IP-MS,false
+CTBP2,Homo sapiens,P56545,pending_script_07_08,0.027,0.007,0.0,0.7,0.0,0.0,0.0,0.003,0.0,0.0,0.0,0.004,OpenCell,Endogenous-locus CRISPR tagging with IP-MS,false
+CUL3,Homo sapiens,Q13618,pending_script_07_08,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.014,0.0,0.0,EBI Complex Portal (literature/curator-asserted complexes only),physical interaction evidence,false
+DYNLL1,Homo sapiens,P63167,pending_script_07_08,0.0,0.0,0.0,0.0,0.009,0.0,0.0,0.0,0.0,0.0,0.0,0.153,OpenCell,Endogenous-locus CRISPR tagging with IP-MS,false
+DYNLL2,Homo sapiens,Q96FJ2,pending_script_07_08,0.0,0.003,0.0,0.971,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,OpenCell,Endogenous-locus CRISPR tagging with IP-MS,false
+FOXC1,Homo sapiens,Q12948,pending_script_07_08,0.996,0.0,0.003,0.502,0.0,0.0,0.005,0.0,0.002,0.0,0.0,0.0,BioGRID,Affinity Capture-MS,unresolved
+GFI1B,Homo sapiens,Q5VTD9,pending_script_07_08,0.514,0.001,0.001,0.0,0.034,0.0,0.0,0.0,0.0,0.0,0.0,0.0,BioGRID,Affinity Capture-MS,false
+GSE1,Homo sapiens,Q14687,pending_script_07_08,0.087,0.002,0.001,0.0,0.0,0.0,0.0,0.968,0.005,0.0,0.0,0.0,BioGRID,Affinity Capture-MS,false
+GTF2I,Homo sapiens,P78347,pending_script_07_08,0.881,0.0,0.0,0.003,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.802,BioGRID,Affinity Capture-MS,false
+HDAC1,Homo sapiens,Q13547,pending_script_07_08,0.112,0.034,0.0,0.006,0.046,0.0,0.0,0.0,0.0,0.0,0.0,0.01,BioGRID; EBI Complex Portal (literature/curator-asserted complexes only); OpenCell,Affinity Capture-MS; Endogenous-locus CRISPR tagging with IP-MS; inferred by paralogy ; physical interaction evidence,false
+HDAC2,Homo sapiens,Q92769,pending_script_07_08,0.967,0.001,0.0,0.629,0.007,0.0,0.008,0.0,0.0,0.001,0.0,0.0,BioGRID; EBI Complex Portal (literature/curator-asserted complexes only); OpenCell,Affinity Capture-MS; Endogenous-locus CRISPR tagging with IP-MS; inferred by paralogy ,false
+HDAC3,Homo sapiens,O15379,pending_script_07_08,0.177,0.0,0.001,0.166,0.0,0.0,0.017,0.0,0.0,0.007,0.0,0.014,BioGRID,Affinity Capture-MS,false
+HIST2H2BE,Homo sapiens,Q16778,pending_script_07_08,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,OpenCell,Endogenous-locus CRISPR tagging with IP-MS,false
+HIST2H3C,Homo sapiens,Q71DI3,pending_script_07_08,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,BioGRID,Co-crystal Structure,false
+HMG20A,Homo sapiens,Q9NP66,pending_script_07_08,0.887,0.001,0.007,0.001,0.001,0.0,0.002,0.014,0.0,0.0,0.0,0.0,BioGRID,Affinity Capture-MS,false
+HMG20B,Homo sapiens,Q9P0W2,pending_script_07_08,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,BioGRID,Affinity Capture-MS,false
+HMGN5,Homo sapiens,P82970,pending_script_07_08,0.001,0.0,0.0,0.42,0.941,0.0,0.0,0.0,0.0,0.0,0.0,0.0,OpenCell,Endogenous-locus CRISPR tagging with IP-MS,false
+HSPA1A,Homo sapiens,P0DMV8,pending_script_07_08,0.726,0.0,0.0,0.007,0.001,0.0,0.0,0.0,0.0,0.0,0.0,0.984,BioGRID,Affinity Capture-MS,false
+KBTBD4,Homo sapiens,Q9NVX7,pending_script_07_08,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.084,EBI Complex Portal (literature/curator-asserted complexes only),physical interaction evidence,false
+MTA2,Homo sapiens,O94776,pending_script_07_08,0.0,0.007,0.001,0.0,0.0,0.0,0.0,0.0,0.009,0.0,0.0,0.081,BioGRID,Affinity Capture-MS,false
+NR2E1,Homo sapiens,Q9Y466,pending_script_07_08,0.098,0.0,0.0,0.0,0.931,0.0,0.0,0.0,0.0,0.0,0.0,0.0,BioGRID,Affinity Capture-MS,false
+PHF21A,Homo sapiens,Q96BD5,pending_script_07_08,0.0,0.48,0.001,0.0,0.0,0.0,0.001,0.018,0.045,0.0,0.0,0.0,BioGRID,Affinity Capture-MS,false
+PPP1R12A,Homo sapiens,O14974,pending_script_07_08,0.263,0.0,0.0,0.381,0.0,0.0,0.0,0.002,0.003,0.0,0.0,0.076,BioGRID,Affinity Capture-MS,true
+PRAME,Homo sapiens,P78395,pending_script_07_08,0.001,0.999,0.0,0.0,0.002,0.0,0.0,0.0,0.001,0.0,0.0,0.0,BioGRID,Affinity Capture-MS,unresolved
+RBX1,Homo sapiens,P62877,pending_script_07_08,0.0,0.0,0.0,0.0,0.0,0.694,0.0,0.0,0.0,0.001,0.0,0.774,EBI Complex Portal (literature/curator-asserted complexes only),physical interaction evidence,false
+RCOR1,Homo sapiens,Q9UKL0,pending_script_07_08,0.243,0.0,0.103,0.007,0.269,0.0,0.0,0.0,0.0,0.0,0.0,0.0,BioGRID; EBI Complex Portal (literature/curator-asserted complexes only),Affinity Capture-MS; Co-crystal Structure; inferred by paralogy ; physical interaction evidence,true
+RCOR2,Homo sapiens,Q8IZ40,pending_script_07_08,0.831,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,EBI Complex Portal (literature/curator-asserted complexes only),inferred by paralogy ,false
+RCOR3,Homo sapiens,Q9P2K3,pending_script_07_08,0.894,0.0,0.0,0.0,0.0,0.0,0.0,0.958,0.0,0.0,0.0,0.0,BioGRID; EBI Complex Portal (literature/curator-asserted complexes only),Affinity Capture-MS; inferred by paralogy ,false
+RREB1,Homo sapiens,Q92766,pending_script_07_08,0.003,0.076,0.0,0.0,0.0,0.968,0.0,0.0,0.0,0.001,0.0,0.0,BioGRID,Affinity Capture-MS,false
+SNAI1,Homo sapiens,O95863,pending_script_07_08,0.051,0.1,0.176,0.01,0.0,0.0,0.001,0.0,0.006,0.0,0.0,0.0,BioGRID,Affinity Capture-MS,true
+TAL1,Homo sapiens,P17542,pending_script_07_08,0.389,0.0,0.0,0.024,0.193,0.0,0.0,0.0,0.0,0.0,0.0,0.0,BioGRID,Affinity Capture-MS,false
+TBL1XR1,Homo sapiens,Q9BZK7,pending_script_07_08,0.907,0.001,0.001,0.013,0.0,0.0,0.0,0.0,0.109,0.0,0.0,0.0,BioGRID,Affinity Capture-MS,false
+ZMYM2,Homo sapiens,Q9UBW7,pending_script_07_08,0.001,0.0,0.997,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,BioGRID,Affinity Capture-MS,unresolved
+ZMYM3,Homo sapiens,Q14202,pending_script_07_08,0.0,0.047,0.18,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,BioGRID,Affinity Capture-MS,false
+ZNF217,Homo sapiens,O75362,pending_script_07_08,0.0,0.762,0.016,0.008,0.001,0.009,0.006,0.0,0.0,0.0,0.0,0.0,BioGRID,Affinity Capture-MS,false
+ZNF516,Homo sapiens,Q92618,pending_script_07_08,0.832,0.054,0.014,0.002,0.0,0.0,0.0,0.001,0.003,0.0,0.0,0.0,BioGRID,Affinity Capture-MS,false
+ZNF750,Homo sapiens,Q32MQ0,pending_script_07_08,0.347,0.035,0.0,0.0,0.004,0.0,0.0,0.0,0.0,0.0,0.0,0.0,BioGRID,Affinity Capture-MS,unresolved
+fad(3-),Homo sapiens,CHEBI:57692,pending_script_07_08,not_applicable_non_protein_entity,not_applicable_non_protein_entity,not_applicable_non_protein_entity,not_applicable_non_protein_entity,not_applicable_non_protein_entity,not_applicable_non_protein_entity,not_applicable_non_protein_entity,not_applicable_non_protein_entity,not_applicable_non_protein_entity,not_applicable_non_protein_entity,not_applicable_non_protein_entity,not_applicable_non_protein_entity,EBI Complex Portal (literature/curator-asserted complexes only),inferred by paralogy ; physical interaction evidence,false

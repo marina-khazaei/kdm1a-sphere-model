@@ -1,0 +1,73 @@
+# Environment for the KDM1A sphere model.
+#
+# Versions pinned from the environment that produced the results in this
+# repository: /arc/project/st-hkilgo01-1/mkhaza01/chemeleon_env on UBC ARC
+# Sockeye, captured 26 November 2026.
+#
+# On Sockeye the scripts call this environment's binaries directly
+# (${ENV_PATH}/bin/python3) rather than activating it, because /arc/project is
+# mounted read-only on compute nodes.
+
+name: kdm1a-sphere
+
+channels:
+  - conda-forge
+  - pytorch
+
+dependencies:
+  - python=3.11
+
+  # Core scientific stack
+  - numpy=2.4.6
+  - pandas=3.0.5
+  - scipy=1.17.1
+  - scikit-learn=1.9.0
+  - matplotlib
+  - seaborn
+
+  # Chemistry - fingerprints, canonicalisation, scaffolds, CXSMILES parsing
+  - rdkit=2026.3.4
+
+  # Dimensionality reduction
+  - umap-learn
+  - numba
+
+  # Spreadsheet and document IO used by the data-assembly scripts
+  - openpyxl
+  - python-calamine
+  - pymupdf          # 'import fitz'
+  - pillow
+
+  - tqdm             # progress bars throughout the fetch and scoring scripts
+  - joblib           # model persistence for the classical-ML baseline
+
+  - pip
+  - pip:
+      # Model. torch was installed as 2.5.1+cu121 against Sockeye's CUDA 12.1
+      # module. Off-cluster, install plain torch==2.5.1 or the build matching
+      # your own CUDA; the +cu121 local version tag will not resolve from PyPI.
+      - torch==2.5.1
+      - lightning==2.6.5
+      - pytorch-lightning==2.6.5
+      - torchmetrics==1.9.0
+      - lightning-utilities==0.15.3
+      - chemprop==2.3.1
+
+      # Data access
+      - chembl-webresource-client
+      - requests
+      - biopython
+
+# NOT installable from here:
+#   protgps  - ProtGPS (Datar et al. 2025) is installed into its own environment
+#              by scripts/00_protein_set/setup_protgps_env.sh, not into this one.
+#   google   - 'import google' appears in one Colab-derived script; it is
+#              supplied by the Colab runtime and is not needed off Colab.
+#
+# The CheMeleon pretrained message-passing checkpoint is downloaded separately
+# and cached at ~/.chemprop/chemeleon_mp.pt - see docs/reproduce.md.
+#
+# Repository 2's conservation stage additionally needs DIAMOND and MAFFT, which
+# are external binaries rather than Python packages:
+#   conda install -c bioconda diamond mafft
+# On Sockeye they live in /arc/project/st-hkilgo01-1/mkhaza01/conservation_env.

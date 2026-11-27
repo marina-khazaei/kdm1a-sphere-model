@@ -1,0 +1,78 @@
+# --- Confidential: Enamine-derived DATA (licensed library, unpublished hits) ---
+#
+# Deliberately narrow. The screening *scripts* are the method and belong in the
+# repository, even though their filenames say "enamine" - a blanket *enamine*
+# rule would silently drop the entire screening pipeline, including
+# kdm1a132_predict_inference.py, which defines TASK_COLS.
+REAL_*.cxsmiles*
+ALL_hits*.csv
+hits_[0-9][0-9][0-9][0-9].csv
+top_hits*.csv
+*_enamine_*.csv
+*enamine*.smi
+enamine_real_db/
+results_1.6B/
+hits_analysis/
+chemspace_fluorescent/
+chemspace_all_binders/
+
+# --- Confidential: unpublished wet-lab ---
+*halotag*
+*HaloTag*
+*plasmid*
+*construct_map*
+*primer*
+
+# --- Credentials ---
+.env
+.netrc
+*.pem
+*.key
+id_rsa*
+*secret*
+*token*
+*cookie*
+
+# --- Model weights (too large; and the checkpoint is the asset) ---
+*.ckpt
+*.pt
+*.pth
+*.joblib
+lightning_logs/
+strategy_runs/
+
+# --- Caches and build artefacts ---
+__pycache__/
+*.py[cod]
+_fp_cache_*
+.ipynb_checkpoints/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# --- OS ---
+.DS_Store
+.Spotlight-V100
+.Trashes
+Thumbs.db
+._*
+
+# --- Editors ---
+.vscode/
+.idea/
+*.swp
+
+# --- Large intermediates ---
+*.bz2
+*.gz
+*.zip
+intermediate/
+gapfill_intermediate/
+
+# --- Scratch ---
+tmp/
+scratch/
+_repo_build/
+nohup.out
+slurm-*.out
