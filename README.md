@@ -6,7 +6,7 @@ The model predicts, for a given molecule, a binding probability against each of
 132 proteins associated with KDM1A. The set was derived from interaction
 evidence in BioGRID and related databases, then restricted to proteins with at
 least one measured ligand — see `docs/00-protein-set.md` for the derivation
-and `docs/protein-evidence-audit.md` for a per-protein evidence audit.
+and the selection rule.
 
 The set comprises 50 Primary (direct KDM1A interactors), 81 Secondary (one hop
 out) and KDM1A itself. Evidence rests mainly on proximity labelling (85

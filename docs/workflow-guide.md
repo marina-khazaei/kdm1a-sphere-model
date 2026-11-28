@@ -138,7 +138,7 @@ appear together in deposited structures, had a median pairwise cosine of
 The score was also independent of experimental evidence strength.
 
 The metric was therefore recorded as an exploratory annotation and **not used
-to filter**. See `protein-selection-assessment.md`.
+to filter**.
 
 The general lesson: a similarity score that cannot recover known positives
 cannot adjudicate unknowns. Test it before trusting it, and keep the test in
